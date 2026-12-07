@@ -1,55 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.247.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796591612;
-	b=n8gNYDbURNtoEwJmAuGulUIOpMkCColpuGkPH71FZK57MbyveS9XGbbKoXjgIWZBUE7a
-	 lu1u5Qb9RXiaCc2RUKUhfKNQDa8Gml5jrcKTcm0BviVlfhzFPslaFChUOpymYM5DEEOX5
-	 k3WwRIE1yY4t3w/27PlhqV5J8OkDDlmPD0CIrD3LHlIu5+K+hf4xoKvH2QNvC+J7xtWi0
-	 0PO4NWb0sfASL8DYMCJFjqa4pMzXAbwqM3W5v6fcAi443TMHkze6B2OK8e4QzW6SakoI2
-	 IjXMgJyx2VMOlhYng/NmvvVTiBzAQFLNd3Uy8Kz190cNVq/WwuXbvSADbAG1MVzqDhA==
+	t=1796642678;
+	b=kBcdVl5S5oJDkIE/4ano4hblpFv22XyHbSHzFnjUWxRnjWoK5l87XA5lbcIRR7KKzBK4
+	 JDcTsivzof9MNeBjWljssljOd2z44gDbGEXms0a6cfohE3xLa2XosX9R3dmIUiUX1MKCv
+	 ZOxtN8WZsEj2OqLhXindnh2UF871Wesx7p8MylraNYP+XmFU41+hMoLDVISGUvk+QQeCJ
+	 GAz9H0Y9l2SID0XBzX/QyYFpIiK6NAnzSoZsyFC1HBSaHVaYdxqZsC8hzCkskYpcDzUQX
+	 Tv4t4OY+UhI90I05ZRY4Bxt0+Y23Q2OmpoXpQyGxCNzhK+0p6dOpRkRDLREqCIxo16A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796591612;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=6rb+ELFFyGkFzdGycIOemmU5+adxW7X9ncrtWTyzddA=;
-	b=pWiw6HcOz14oN2KBCgtKBaHej0L/6u8VRowcnXexhisGPIPZasVLCc8IsKbpPJSTGFdg
-	 9nSe4UC9qvuqazqU4IVTD1Pv2J+ltYcmCufUmLLzuQ+jHNPvnJB7ZZc7cTxVA20GgNAC2
-	 jW3cJW9QoDJECsckYYnUIXUn5XDbi1wa0YPs/Qv/v84ayOfHBWNDCFG4LAeaO0F0cudAI
-	 GQco8Tc35PyvAwyFIxufOWrB6ma516gvHImoqjROAo2f0IPztPaoDKKGXi07GUxBl9iZ8
-	 76goVJEvx9QdRPD9idVTtUde1JAjMbrRn5h2GR4ie311ITVIK0snNgUYbMbcf7ATAvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642678;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
+	bh=uWP2CbPmD8ghSzaBPHhZB7GsD18/fHF0SSuonVf/uag=;
+	b=vAl9s6EwGAnC90H/yelTNRyJIsd66J59RTNfNpyc2dY2/WGQGZ5SgLko+FM+863YgAsq
+	 kGEOsSsO3RGLN2Z/x13QwKUBvHSqeeaJin6y8udQSf/KqLgBTvWNLdn+zPsWkpYe8hwgc
+	 HZ6yZyQ69ZLX7BRt2zWVjSqXsjBqNmc9Cr4khhoj3hUyfct2GmkY2iFXJrBxad4n3BILB
+	 +0Y1TOeDTpUeZzqGXieQLjVoNqfZB/HFw7YBpmjo/HSTiF1T40qkxNQBNRnhLCRNTTt1i
+	 xgPAGtWODUOPlBqHyPqIXwbaX3utYCdPbCBYp9AxY77ObzaTAxqLC/B8wgwOd3Db+BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+MdeU+u;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=lrrZePXt;
+	arc=none smtp.remote-ip=46.38.247.119
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [46.38.247.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 116FB606A31F
-	for <v9fs@lists.linux.dev>; Sun,  6 Dec 2026 21:13:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2CF6606A31F;
+	Mon,  7 Dec 2026 11:24:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2CF6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+MdeU+u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9379F1F0092B;
-	Sun,  6 Dec 2026 21:13:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796591611;
-	bh=6rb+ELFFyGkFzdGycIOemmU5+adxW7X9ncrtWTyzddA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=P+MdeU+uRcsJdMVvACoqbpL0nkVKQzzRx8cHi8iANY69GEHWP7s1rnGsw6jeZ63d/
-	 P7RVcT6IUp+e9i2TzCWmScLazNSza4LEbzfXujKnUuX7EeClF+xaSaWpaC5y6z1ygb
-	 iOThfA5182j0tHQ5423Ynntp7i2x7mxNitIyraP8sHYdOHmSZG3Zu7dQ3Kievc/m82
-	 iK0pjD3pkCtva+accUIHv+RgUwSpZH2QjsZBXcvAMCOlmSbxGDJrXcOYKP/wKN4R3j
-	 2ERDRzNeOL20qZmP7c1XbQd+JEKCn/wNGyEjRw6p4XbW8+2Psl4TCKciSo1IiV5/7r
-	 uMdw7DiD3LCNw==
-Message-ID: <sashiko-outbox-252862@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] 9p: don't increment a server-owned zero nlink
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zong Cao" <zong.carry@gmail.com>
-Cc: v9fs@lists.linux.dev
-In-Reply-To: <20261206205619.1574677-1-zong.carry@gmail.com>
-References: <20261206205619.1574677-1-zong.carry@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 21:13:31 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=lrrZePXt
+Received: from mors-relay-8404.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jjfrX604Qz8MJ9;
+	Mon,  7 Dec 2026 12:24:28 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796642668;
+	bh=Lj9dfK6T6Wuk1cUaCTyFTIPBQRFvC7N5VLsD71uAosI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=lrrZePXtINq1lq6xLE+Zuh9cdEl5XkD//rMwpFGhq8YCnyZRkhdb1qAOX8V+LGtuu
+	 vhNvA530+t4azvpWPb7o++8OvMiPLKX7bJtZURZl70VIODM3M029Qj5FwQYpQqmGVo
+	 Ljl2gv2am2f8ZmpxEksYu+FMlg5FAs61Mq/UMm4tU1je7w1yomVZX1TbEvRlO+gbwt
+	 BWVM6rvOkpUBA9B3RAUgfPLkLRbKAqhxU46TEbFXoA8ZptsAQaDMlKczPFp6flwoPq
+	 Knt9fvpFrzHfxnPa7YepI4ugt7Q5VTxcjNYFPE6vCCfs+Rbl/d2FeIUu0a9ik8baZs
+	 c4aJwJXC9fhFw==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jjfrX5FB5z50gt;
+	Mon,  7 Dec 2026 12:24:28 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jjfrW1DP1z8sZw;
+	Mon,  7 Dec 2026 12:24:26 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 4278F5FB4E;
+	Mon,  7 Dec 2026 12:23:36 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <e1ebced6-011d-497e-88c2-349fa5e2a54f@leemhuis.info>
+Date: Mon, 7 Dec 2026 12:23:31 +0100
 X-Mailing-List: v9fs@lists.linux.dev
 List-Id: <v9fs.lists.linux.dev>
 List-Post: <mailto:v9fs@lists.linux.dev>
@@ -58,81 +72,92 @@ List-Subscribe: <mailto:v9fs+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:v9fs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:v9fs+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] 9p: fix data corruption with writeback caching during
+ concurrent stat
+To: Michael Mulqueen <mike@method-b.uk>
+Cc: Dominique Martinet <asmadeus@codewreck.org>,
+ David Howells <dhowells@redhat.com>, Pierre Barre <pierre@barre.sh>,
+ ericvh@kernel.org, lucho@ionkov.net, linux_oss@crudebyte.com,
+ v9fs@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Linux kernel regressions list <regressions@lists.linux.dev>
+References: <20251227083751.715152-1-pierre@barre.sh>
+ <1667424.1771432276@warthog.procyon.org.uk>
+ <e2c960ca-7b29-45e1-b650-849fc357f8b0@method-b.uk>
+ <av2r8RSBGsPlDPPG@codewreck.org>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <av2r8RSBGsPlDPPG@codewreck.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179664261672.1803685.9878244594477140199@mxe9fb.netcup.net>
+X-NC-CID: hr0eiPnjym7je9ouUU54zYN01o9zfAhfALYBrOBFLUPWRJ/z7Vc=
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] 9p: Fixes trailer cites ac89b2ef9b55 instead of b271ec47bc11
-- [Low] 9p: commit message misstates cache check effect on uncached
-  mounts
---
+On 11/18/26 14:45, Dominique Martinet wrote:
+> Michael Mulqueen wrote on Wed, Nov 18, 2026 at 12:22:00PM +0000:
+>> I've bisected it with my reproducer script and found it was introduced
+>> in v6.4, specifically commit d9bc0d11e33b. I wasn't sure about the
+>> etiquette of jumping straight into a discussion and tagging regzbot, so
+>> I haven't, but I'm pretty confident that this is where the regression
+>> was introduced.
+> 
+> Bleh... Given how old it is I'm not sure regzbot is appropriate (as
+> Thorsten pointed out), but it is a bad bug and the lack of follow-up /
+> time on my part hasn't helped, having reminders would have helped and
+> can still help if nobody feeds the machine so on my side tagging regzbot
+> even now is welcome, even if I'd like to hope we can finally get this
+> fixed in a timely manner - the third time's the charm?
 
-commit 3d1bf731e19417fa03c71f26ff6a45d5e620567d
-Author: Zong Cao <zong.carry@gmail.com>
+So here is a reminder about this, as this afaics didn't make any
+progress (unless I missed something).
 
-> 9p: don't increment a server-owned zero nlink
->
-> A 9P2000.u or 9P2000.L server can report nlink=3D0 for an existing
-> directory (via the 9P2000.u "HARDLINKCOUNT 0" extension in
-> v9fs_stat2inode() or st_nlink=3D0 in v9fs_stat2inode_dotl()), which 9p
-> applies verbatim with set_nlink().  A subsequent mkdir or directory
-> rename into that directory calls inc_nlink() unconditionally on the
-> parent directory inode, tripping
-> WARN_ON(!(inode_state_read_once(inode) & I_LINKABLE)) in inc_nlink()
-> (which panics systems running with panic_on_warn).
->
-> Reproduced against an unpatched v7.4-rc5-gd14d00a5fea1 against a
-> 9P2000.u mount after the server reports HARDLINKCOUNT 0 on an existing
-> directory d1 followed by mkdir d1/sub:
->
->   WARNING: fs/inode.c:465 at inc_nlink+0x163/0x180, CPU#1: mkdir/363
->   RIP: 0010:inc_nlink+0x163/0x180
->   Call Trace:
->    v9fs_vfs_mkdir+0xb0/0x1a0
->    vfs_mkdir+0x36d/0x8a0
->    filename_mkdirat+0x131/0x4c0
->    __x64_sys_mkdir+0x6b/0x90
->
-> Commit 4e915aa85661 ("9p: don't decrement a server-owned zero nlink")
-> already addressed the symmetric drop_nlink() side in v9fs_dec_count().
-> Add a matching v9fs_inc_count() helper that checks
-> (CACHE_META | CACHE_LOOSE) (leaving uncached mounts unchanged, matching
-> v9fs_dec_count()) and skips inc_nlink() when inode->i_nlink is already
-> zero under inode->i_lock.  Update v9fs_stat2inode() and
-> v9fs_stat2inode_dotl() to perform set_nlink() under the same
-> inode->i_lock critical section against concurrent
-> __v9fs_lookup_revalidate() refreshes, and use v9fs_inc_count() in
-> v9fs_vfs_mkdir(), v9fs_vfs_mkdir_dotl(), and v9fs_vfs_rename().
+Michael, Dominique below mentioned that it was helpful if you could post
+the forwarded patch from David (and I guess ideally with a tested-by).
+Could you do that maybe?
 
-[Severity: Low]
-Does "(leaving uncached mounts unchanged, matching v9fs_dec_count())"
-accurately describe this change?
+Ciao, Thorsten
 
-Before this patch, v9fs_vfs_mkdir(), v9fs_vfs_mkdir_dotl(), and
-v9fs_vfs_rename() called inc_nlink() unconditionally on all mounts.
-Skipping inc_nlink() when neither CACHE_META nor CACHE_LOOSE is set
-changes uncached mounts to stop updating dir->i_nlink locally.
+>> That is the commit that adds the writeback path -
+>> before it, cache=mmap did not buffer writes through the page cache, so
+>> a stale getattr had no unsent data to zero.
+> 
+> Right, I wasn't much part of the cache rewrite, but cache=mmap not going
+> through the page cache meant that concurrent writes + modifying mmap
+> would corrupt the file, so I think enabling write cache makes sense --
+> even if it's a side effect that probably ought to have been commented
+> better.
+> 
+> The problem is that this bug happens with cache=writeback in the first
+> place; I expect this isn't making more noise because applications
+> generally don't stat what they're doing but also that cache modes aren't
+> default so probably aren't used all that much...
+> 
+>> I have tried the fixes (Pierre Barre's v1 and v2, 27 December 2025, and
+>> David Howells' sketch, 18 February 2026) discussed in this thread
+> 
+> For reference:
+> Pierre's v1 https://lore.kernel.org/v9fs/20251227083751.715152-1-pierre@barre.sh/
+> Pierre's v2 https://lore.kernel.org/v9fs/20251227180137.730385-1-pierre@barre.sh/
+> David's sketch https://lore.kernel.org/v9fs/1667424.1771432276@warthog.procyon.org.uk/
+> 
+> There also was another simple shell repro here:
+> https://lore.kernel.org/v9fs/2025543.PYKUYFuaPT@weasel/
+> 
+> 
+> As for the way forward, I'm a bit stuck: David pretty much NACK'd
+> Pierre's patch and sent only a draft that I wasn't able to process
+> (given my chronic lack of time for 9p)...
+> 
+> For starters since you've already rebased the patch, could you resend it
+> as a v2 as a proper patch? just looking at the diff I expect the
+> conflict to be around the size update in v9fs_issue_write() and easy to
+> fix but I'd like to at least get the patch sent properly so sashiko has
+> a look.
+> 
+> Given the commit message I also wanted David to split the patch at the
+> time, but now I've actually read the diff it's all intertangled and I
+> don't really care anymore so let's go on with it.
+> 
+> Thanks again,
 
-> Tested against the reproducer on v7.4-rc5-gd14d00a5fea1.
->
-> An AI assistant was used to help draft this patch and changelog.
->
-> Fixes: ac89b2ef9b55 ("9p: don't maintain dir i_nlink if the exported fs d=
-oesn't either")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zong Cao <zong.carry@gmail.com>
-
-[Severity: Low]
-Should the Fixes tag cite commit b271ec47bc11 ("fs/9p: Update link count
-correctly on different file system operations") instead?
-
-Commit ac89b2ef9b55 ("9p: don't maintain dir i_nlink if the exported fs
-doesn't either") only added v9fs_dec_count() for drop_nlink().  The
-unconditional inc_nlink() calls in v9fs_vfs_mkdir(),
-v9fs_vfs_mkdir_dotl(), and v9fs_vfs_rename() were introduced earlier:
-
-  Fixes: b271ec47bc11 ("fs/9p: Update link count correctly on different fil=
-e system operations")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206205619.1574=
-677-1-zong.carry@gmail.com?part=3D1
