@@ -1,73 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.210.214.84
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764511;
-	b=l7vTDSoyp6enFF5561BMHTWv1GedQGmemAjvLIzs0mZw/Iwki3iuUiIbkWlkj8oTRmCk
-	 KtKukNdkvFn4O1OwL6AKrl05XWb0JhPGB0GVOVpDLfUNMdLFML5XNMFzmYEzQv4rcYhEj
-	 oEAIk9J1DkiNSec1V74HgRudaGNEiqRWgGH+jepWxVx+FJqdfxEL/+O/2p7+B5GTi/x0G
-	 Z8GPfEdMYGt9gW7vewSDJUCgkcAWleQwx32LK1kOyUIqefKi3/sPvx/A51vc+xITuhdv9
-	 ukbphuOez6RYj2g1K4TI8+kSpG7X7i7pv+wlOkzEoXSs6Qnvfv3WNK/TWpQYcvAVhMA==
+	t=1796820062;
+	b=f0AQKxMDmbgcHYTo4tkx2kcAhBOLEYOD7iyqU6f6PUF5MAB3K1eAHmyqRvD8r8L94CWN
+	 ajJkAV7JfWefsFWWd3nx8djYc6OamKpOge2XqhYwNFVwY1UZ9hp45k12gQ2A2fa5VMcYZ
+	 XHFlgo8ck660nXOICeel1s8PvbsQR2VOj8QoTu9+eRHxMfo7vLPfr2dG1BqbeZehQPcyD
+	 6pAmg68rGLLzvuAogKk5TwJ1HH1TlrwfPatQfl+3GVphOXSU18N1/2evRrJhvfO9YAMcp
+	 Sz5wIXig/mTMKrHMrDEWSzDxysidPWZF2pekSsK2F0iq17OqCgI//sgP3rashDOP8kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764511;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=0mmw/PebDwmy8NW2Q/Nbf196p735EUIQk5Psz/o+G44=;
-	b=z1tWK4+UEZEJcd9Bwei/5ALp93mEh33Aii2HL+4w2kPTWy5qtQVkYZ7Q4CsmjQON7Dff
-	 YXrTInGFYtKYNGK3KVNagPmNCjH6/8yEvsPP9W8kwdOAi2YhKHlfUlqsNF/ydVpfcn1Lt
-	 ImcNynt1nhVdJxNo+O8kefHkk9v4hQRNsFc9UPF+kDZNWD9Hnfn5QvVOB83/ydZ3QUApx
-	 G1ywrSgJh3PSDCILNvNfdNsII2X0zMUlKX2ccVzkyEO7ipI7Dsp2Spc4GQE2GVwhkA86+
-	 +rmGikiDGeGIhjzLFljtAwc/a8a+F4ZRsBR+d5sJkjOyARuVitsfb4ElasC6HGsxzWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820062;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=wlIdL9qVAD6YxgM8SjMw3d8egAbs8SrDtUAsVs+0iWM=;
+	b=op4DIe0xbpHnWPwo58t3AGb7kDeS7rL0bhRiQhajCQhJc8Gph2r8tNSi0oPlbuU+v62C
+	 ixzLklBBeGlMaBb7JrUYGjujFz3zLbnWafMUvDHlq6+w1ceRSiG81UAdiwcQ3anl4imKD
+	 ywAEUGuKp3wsajoqReByRn8/HD2JaAS23UF4qx1P6Wy3QiOtIO4r/HmJWblFWObFlvuPA
+	 G9MT2jtWmhoTKxFyn4Fiqcef6FF4Xw5z8SbJyvzhNx8WTz2iAxgkl3X6nIWyjnxBvLJU6
+	 skORGCJ894Q9UvFo5xv0IpwF+4SIe6VL5BiSRyoYFPA7q1r6HQLMEYWR3eI66UXpM0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codewreck.org;
-	spf=pass smtp.mailfrom=codewreck.org;
-	dkim=pass header.d=codewreck.org header.i=@codewreck.org header.a=rsa-sha256 header.s=2 header.b=xljyU1Ew;
-	arc=none smtp.remote-ip=62.210.214.84
-Received: from submarine.notk.org (submarine.notk.org [62.210.214.84])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZVxeuf0f;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF1E606A32D;
-	Tue,  8 Dec 2026 21:15:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF1E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codewreck.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codewreck.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A156606A336
+	for <v9fs@lists.linux.dev>; Wed,  9 Dec 2026 12:41:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A156606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codewreck.org header.i=@codewreck.org header.a=rsa-sha256 header.s=2 header.b=xljyU1Ew
-Received: from gaia.codewreck.org (localhost [127.0.0.1])
-	by submarine.notk.org (Postfix) with ESMTPS id EB7AF14C2D6;
-	Tue,  8 Dec 2026 22:14:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=codewreck.org;
-	s=2; t=1796764499;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0mmw/PebDwmy8NW2Q/Nbf196p735EUIQk5Psz/o+G44=;
-	b=xljyU1EwZzopsipdaNk7IMDP+6ZMQOLg5by/bxY5fhJgu6+lHP1uXDUyAWFGuSEU3lTwxm
-	6/+CiJbIJI+2qoqQfn+x0dueSo3xDcF+4pk8EhFxOzaIMvcTTZFIn+lCUSNzG7DkEcc9G5
-	X1r8TLz12Ldc0BXa01rURvKfNAXa65F0n8vqpO5JPbvWwaE6qGhuTQXU0fcszgqFPomlMb
-	pw9gkwevx1qT9qhPBTvHcWdt04rqHusqB6H4c3m0f6ABT3zuAVd0n42k4NtYNtxmNGkd4B
-	kqgAoe0iSYKw/zRf5sD+8tQGJKkbgrIyHsBXEhne/w/uS1RBYSIhwa+sBjBG1g==
-Received: from localhost (gaia.codewreck.org [local])
-	by gaia.codewreck.org (OpenSMTPD) with ESMTPA id 51b24794;
-	Tue, 8 Dec 2026 21:14:55 +0000 (UTC)
-Date: Wed, 9 Dec 2026 06:14:40 +0900
-From: Dominique Martinet <asmadeus@codewreck.org>
-To: Michael Mulqueen <mike@method-b.uk>,
-	David Howells <dhowells@redhat.com>
-Cc: Thorsten Leemhuis <regressions@leemhuis.info>,
-	Pierre Barre <pierre@barre.sh>, ericvh@kernel.org, lucho@ionkov.net,
-	linux_oss@crudebyte.com, v9fs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Linux kernel regressions list <regressions@lists.linux.dev>
-Subject: Re: [PATCH] 9p: fix data corruption with writeback caching during
- concurrent stat
-Message-ID: <axhzQFYqapjVVEUZ@codewreck.org>
-References: <20251227083751.715152-1-pierre@barre.sh>
- <1667424.1771432276@warthog.procyon.org.uk>
- <e2c960ca-7b29-45e1-b650-849fc357f8b0@method-b.uk>
- <av2r8RSBGsPlDPPG@codewreck.org>
- <e1ebced6-011d-497e-88c2-349fa5e2a54f@leemhuis.info>
- <9e81be06-d779-47c4-8058-85ec4da66688@method-b.uk>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZVxeuf0f
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796820062; x=1828356062;
+  h=message-id:subject:from:to:cc:date:in-reply-to:
+   references:content-transfer-encoding:mime-version;
+  bh=wlIdL9qVAD6YxgM8SjMw3d8egAbs8SrDtUAsVs+0iWM=;
+  b=ZVxeuf0fsfPrEOx73hweujLBbj1nH1usmW9cU7qqCRdOXuwGGvJSYSjY
+   3Krb62wR2UIZHGaIvKWEioZ5PR6g5eRyoaOIDtsMkAg2zSeDgdwWP2XTA
+   dZOl/cFUe2DKl0iny4CXrDoCErCv1SigU3KG3KU0S14XhNvmI6Z2RNiKf
+   LhO0OMyOgP9/D0CfznCAxG4mHjRbVS+V0+QrZn8uiJy9i3NpFlp1VAutu
+   N3G7GplNNJ+pDpvqtBEuYciMwb5GeHRnhdOj/QiPbk23BFV3iAsNYyXQG
+   sdvnMQ36I9iNtJsd4o9sw2TVfqzDWuBerh6N8S52vpFJ+LLTu6clEzi+x
+   g==;
+X-CSE-ConnectionGUID: dpWLshh/TCSUgOGIa18xFw==
+X-CSE-MsgGUID: 6y97SYUWRhOvDQFMPFRRxg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5712548"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5712548"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 04:41:01 -0800
+X-CSE-ConnectionGUID: HJ0cWzaJQAi+08XEKvVruA==
+X-CSE-MsgGUID: gxSQtPr/R6y1eW7rSDb2BQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15050715"
+Received: from aborzesz-mobl3.igk.intel.com ([10.237.140.18])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 04:40:59 -0800
+Message-ID: <dcac520d941e3771427efa6c7e65c1d92d3d2b84.camel@linux.intel.com>
+Subject: Re: [PATCH 0/3] net/9p: Add 9P transport over USB4STREAM
+From: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
+To: Dominique Martinet <asmadeus@codewreck.org>, Mika Westerberg
+	 <mika.westerberg@linux.intel.com>
+Cc: ericvh@kernel.org, lucho@ionkov.net, andreas.noever@gmail.com, 
+	YehezkelShB@gmail.com, corbet@lwn.net, linux-usb@vger.kernel.org, 
+	v9fs@lists.linux.dev, linux-doc@vger.kernel.org, linux_oss@crudebyte.com
+Date: Wed, 09 Dec 2026 13:40:56 +0100
+In-Reply-To: <avMeVSDYT9p9PHz4@codewreck.org>
+References: <20260924162333.147033-1-alan.borzeszkowski@linux.intel.com>
+	 <auKzZIyFW2CTci1b@codewreck.org>
+	 <bc1ec916278d94116bd9b60e40b549612e3ff3a4.camel@linux.intel.com>
+	 <20261109165236.GW176724@black.igk.intel.com>
+	 <avMeVSDYT9p9PHz4@codewreck.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: v9fs@lists.linux.dev
 List-Id: <v9fs.lists.linux.dev>
 List-Post: <mailto:v9fs@lists.linux.dev>
@@ -77,65 +88,42 @@ List-Unsubscribe: <mailto:v9fs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:v9fs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <9e81be06-d779-47c4-8058-85ec4da66688@method-b.uk>
 
-Thank you both!
+Hi,
 
-Michael Mulqueen wrote on Mon, Dec 07, 2026 at 09:17:43PM +0000:
-> I have found another facet of this bug that leads to an unrecoverable
-> hang - it has existed since v6.8 and still does in mainline. I can't
-> come up with a real world workload that would trigger this hang, but I
-> presume you'll still want to fix since any local user with write
-> permissions could use it as a DoS on the mount. Is it OK to post
-> details and a reproducer for this on the public list? David's patch
+On Tue, 2026-11-10 at 22:38 +0900, Dominique Martinet wrote:
+> Mika Westerberg wrote on Mon, Nov 09, 2026 at 05:52:36PM +0100:
+> > > In case of one-shot backup, I think my drag&drop scenario from
+> > > cover-
+> > > letter fits it well. Assuming single thread copy, both transports
+> > > achieve similar results, but with busy-poll enabled,
+> > > trans=3Dthunderbolt
+> > > cuts about 1/3rd of copy time:
+> > > Copy from 9P client to a server, using trans=3Dfd, takes 22m29s
+> > > while
+> > > trans=3Dthunderbolt + busy-poll takes 14m50s (~1.5x faster).
+> > > Reverse direction, same improvement: reducing copy time from
+> > > 41m07s to
+> > > 26m56s. All done on default msize.
+> >=20
+> > That sounds like a good reason to include it IMHO. Also I like the
+> > simplicity - no need to run a separate descriptor feeding process
+> > :)
+>=20
+> I'm sorry but I'm just not convinced it's useful enough to warrant
+> the
+> effort to review this from my point of view given my lack of time for
+> linux work:
+> - most of the speed benefit comes from busy-poll, can't this be made
+> to
+> work for all fd consumers somehow? (it could be an ioctl before
+> passing
+> the fd to the mount call, or it could reuse e.g. the existing NAPI
+> config with network over usb4stream if that's more practical; in
+> particular I recall some drivers supporting a hybrid mode that'd
+> busy-poll for x ns/ms then fall back to waiting for the irq, that'd
+> get
+> you the best of both worlds as a sane default)
 
-I still unfortunately don't have time for 9p, but as far as I'm
-concerned hangs can be made public - if you have multiple users any user
-with read permission can corrupt data just by stat()ing something that's
-being writen to with such a cached mount, I consider that worse than a
-hang (despite the slow handling..)
-If you're shy you can send it to just individuals in reply here but it's
-probably easier to keep track of things if kept on the list.
-
-> does not resolve the preexisting hang. The good news is that Pierre's
-> v2 patch seems to solve the hang as well as the corruption - possibly
-> worth reconsidering that approach?
-
-That's interesting because David's patch includes Pierre's v2, so he
-probably did too much?
-OTOH this has dragged on long enough, if you can't see any issue with
-Pierre's v2 let's get this one in and I'll ask David to submit the rest
-as follow-up...
-
-> I've found two ways that David's patch can oops (original and my
-> minimal rebase):
-> 
-> 1. NULL pointer dereference in v9fs_vfs_getattr_dotl() - every stat on
->    cache=loose, only on unmount on other modes.
-> 2. NULL folio in netfs write collection - occurs in same conditions as
->    the hang I mentioned
-> 
-> The 1st oops is simple enough to fix. Would it still be helpful for me
-> to submit David's patch with the rebase and a fix for the 1st oops? I'm
-> not sure where to start with fixing the hang or the 2nd oops.
-
-Can't say without details, but if it's clearly in netfs code then there
-are 2 possibilities:
-- if the folio is becoming null we're probably not missing a ref on
-folios somewhere, but we're doing something we shouldn't on a netfs req?
-- or the netfs code is just missing a check at this point, but since you
-say it's hard to fix that's unlikely?
-
-But to answer the question, let's split the patches: could you send it a
-two (or three if you want to separate the first oops fix) patches,
-Pierre's v2 and David's diff on top of it?
-As far as I can see Pierre's code is still there verbatim so that's the
-right thing to do anyway, and once we have this we'll get to pick only
-the first one if that still sounds appropriate and once I understand a
-bit more about the issue.
-
-Thanks,
--- 
-Dominique Martinet | Asmadeus
+Point taken. I will work on another version that focuses on trans_fd
+only.
