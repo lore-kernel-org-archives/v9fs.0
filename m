@@ -1,55 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797231399;
-	b=4KVXW+XyDt4PWTcn3JVKz8DAZ0HWXNr1B+/A+8cvj9Mi3fTGQumfV8qspMXjAbMVF1S5
-	 rdRfENOQRNrEb+KB39YKXfgkPt0JE8CCecmBpwZjwPgrk7G1Mk3dAGTG9ipN4iCWxcEBO
-	 3+ywLqvmbjdncmSrBMaQ0s5Z2MeYqjS++hXEEePtAs+hWwQjUE1YX+D07ToE/CBwAn5EA
-	 jDPL7JScSj9bud/igdspRsibZdO1JR7SJOZgiIOSjFM24VgNkUBjWSRjh7sQ/B2RAIXU7
-	 4+MNOOhF5oWD8ATqwH3opby4rDDFSOkLx7j9b8Nd0odYXNeNB4TfMZask1YZXls5LlA==
+	t=1797263506;
+	b=d9vLdhb6f8b8gW3AQAsYPjoZ9YXDTXFDpRnIAU4YvDFZR5SO0UFFK1bOqXBkxVJe4Z8O
+	 PpjY3eK0VNHBsF+BSkXmhjNcoM01WNkURZO5eLBgu63drSyHwd1eVaG+lv5O8oEUbn+SW
+	 gfxnHypBmN1VXkc1AMI1DgiaTBcs6T2t610kx6CeQVfyzPEM15phKknGnTcaj2A70p5Yp
+	 QMTwgIsjJMKbShbLW8UTMf/QF4NWbcB4O/VmPPN2ptj/sQLxNGZJo+7C7qNeF5Kav92yV
+	 XiMPW4tPdqoeUUm729U4mgruvpbFk+sBo/0VeAvvCmN5CeKX6tMKEle1h6Aj+Bnq+yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797231399;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=vjbZuKPKsyo7zkImrEFfz6oR9zkT4+wZIZd3GDPF/YY=;
-	b=qwHzQ9fkJa9uBz+Q3mYCpXOwz3GWHVWSp9O5WWixgGApvCIEIFkoauBfLGKH3uT2lyJO
-	 OPvq1/CLBJ9FEzqfgMBxxd68y33a6IdJAtsMB8HjeFeYVPwjaYCjJUjJS2UaGeKz18g7Z
-	 ftsmlcPP2C6+2uflnpHfwjFNMT1kyqZY+mYVSy9UgJRqjF+mie1OdK6F+dyMJMn+QWPqq
-	 7xXHhW8Buzxu+rBliFizoFhlRMcgOiod5Ctcq2cuEkHrNFjtMlGxgLSMoXN91H+bvfWx5
-	 q0doerXMYoAprInuTqD51wMbYoQ/4LyZRG/spBUfwjgQG1lmbxkti8zZTPvAvDUNjdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263506;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VdktwR4eLw5owfvGClwatdYZX9PbAtmR8R6snArSl98=;
+	b=r58cVyi8htjh4AyDAU3+x9TuoaXRfzeLCy/TLYBambID8M19QI7EEoz//A1+DEYd7SWg
+	 9RLRuOdp24hXS2bYdGTNd075ipM0d6/0mMsBYnvucQEq9x4JfDBXFTZMFsoRRYKtQGkLx
+	 33QTj+rBeyX0ObAuU54xmExBx4XTdBgHlC7aitqZNwP3FQI34gXZR9H6/v+LEhvd1JP3m
+	 HeQooFiu+7f1zB8LH/Jo7vgCHBonBPxVxMsal59IYF2LgZmuKEIabjFMpjiwea8cKcypj
+	 Ls/UqPu5fV0RfzL6rjZ87UmJAcJ+TN++HHfvstTo+td8aeso7cGVdLLzvz7YQMRdbGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnYZLnZz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=method-b.uk;
+	spf=pass smtp.mailfrom=method-b.uk;
+	dkim=pass header.d=method-b.uk header.i=@method-b.uk header.a=rsa-sha256 header.s=google header.b=H6qOMx2X;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9CC6606A334
-	for <v9fs@lists.linux.dev>; Mon, 14 Dec 2026 06:56:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37EFF606A31D
+	for <v9fs@lists.linux.dev>; Mon, 14 Dec 2026 15:51:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37EFF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=method-b.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=method-b.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnYZLnZz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 461E71F0156E
-	for <v9fs@lists.linux.dev>; Mon, 14 Dec 2026 06:56:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797231399;
-	bh=vjbZuKPKsyo7zkImrEFfz6oR9zkT4+wZIZd3GDPF/YY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mnYZLnZzEqlsCmI88P6TSAylYHji9tkyW5tl+1o7KLrVpH2LT5u/kA7+x3QEdWY+z
-	 VfF99tsL7LHK79cW7j1+2uuShHt8MfBL5eO2gEXmYoP0XRwyk+7PigEKe+dI9p5Evu
-	 97pVBk3LrGCGcThzkwNZTXrsb3pjRcgxT+nh2ymYLiinfhfpyJT7JeVPZTjrcgGe18
-	 6IHCt04r5vEIDE7b1z2dfzCx96wIoKHhXyGnl8c82DZgq8ZiyA3g4MQjuYcU3bowJp
-	 Qe2SQIer78zeljvxVq7sk5b0PLKKFLj70ks3BtEj8mP3pGq86ibf3qeBtQ3POCCxBD
-	 QrQeNNPLYWloA==
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5be4b61fd3dso3416004e87.3
-        for <v9fs@lists.linux.dev>; Sun, 13 Dec 2026 22:56:39 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHzkkG0Kt+DS4IbkgiBg3EA0TvcJaWFQQRFM5unLKkuglb5jMcKNvn8WI4vzHbOk9OLOCWa@lists.linux.dev
-X-Gm-Message-State: AB4q+uGkTjkvl5iXpLauXXSmP5urgEcXzslQU1Qz4jcrnv0C3HGFHAz5
-	BgJaReJLSiPm4vHSmDcRWRnPrRssJ/U/E1YCa1xtd96rsOWPBW0a9Geux2/+JHEbuKepxIzLaZI
-	zHuWskc/E7p2O90BNnrJ7o1u7kyZdD78=
-X-Received: by 2002:a05:6512:1049:b0:5c0:bcb:bcf9 with SMTP id
- 2adb3069b0e04-5c51897d1a5mr1327073e87.50.1797231398067; Sun, 13 Dec 2026
- 22:56:38 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=method-b.uk header.i=@method-b.uk header.a=rsa-sha256 header.s=google header.b=H6qOMx2X
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so35977485e9.2
+        for <v9fs@lists.linux.dev>; Mon, 14 Dec 2026 07:51:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=method-b.uk; s=google; t=1797263504; x=1797868304; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VdktwR4eLw5owfvGClwatdYZX9PbAtmR8R6snArSl98=;
+        b=H6qOMx2XJdwDN0+NUA0Pw7hnborgVB8ziPMAr6MlraRz4TafcqGWq55q61S3WEUM+K
+         4BFglsSBq4MrTvsWX9mFNV5I0Hs2O6nKU7ggtQqLevneOb/JiKilai3IzpNW+y2LVikE
+         4z82YlnvG0YXzyWEA/bpm/BrUEtI7ZWTZwWro=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797263504; x=1797868304;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VdktwR4eLw5owfvGClwatdYZX9PbAtmR8R6snArSl98=;
+        b=tKFwLYUEefNwZPLooNgNqfr5pwkhiduauQc97SEdbSZSFSQP60t/2CwignGgk7tnfC
+         KS3bHx4VJTuQa925M7o47gJ+xllPLxeYNgruXtSS+D+A96VILT2zyXXLTB9c5RDMbQ0V
+         6qGkb8D+ayVIw84hVJjC5rhQVuDj/bTYWwqlR5NK9dDdKqesogvQ2MkX5fd35ianLU1e
+         mpBvNuNSy/ahXiJCftJUziiqgAdpfZrDZ3eEzUkJsQxRsz3HORdWRo29dWucs2JdxlLc
+         wx+K8npnwUBx2Wd90eSFQ8CjbrRFwprIB5g9CesDQr06mHuSMaAT73HTF6/Om0EcdMu5
+         KwFw==
+X-Forwarded-Encrypted: i=1; AL+hErEu5+4ht+Av6l4ZFuob5TW/hoVviZ+C/0ddy2h8ES+/QYjIVS+UVIKJnuk1ZIYcqUVml8Ld@lists.linux.dev
+X-Gm-Message-State: APuU4Z/Ir7SaFdaWOOWOuKMVnI8OKRSpYTpGGE4MQwyc75TZMQqGROJn
+	55BhzJo8dmEhH0b0gwBKhBV3O2tGaCwgYCa8RjP/hHKaUfc6AXL0K+j4K+VPaZaRAKk=
+X-Gm-Gg: AZFdTZf1yUP32QGarAYsntmwf1zShYrrgLCY/oe9GS8Y7iUPtz5fSoz+m/Ft/9IKtnf
+	MFJgQlDXzH0wB5i9vOp4csAvHKWq50SMPjye/Ve1Jx/FeHsHlz7KtCDXKYcoDJM/anrF173R59R
+	WAAa816QesAqbBedXkYFfiEf0eOVctFWwWmItahh7e9saHU+Xt/185jjxM6rph2id7dyJ96A/Eb
+	h2/d8E5l2R6jcCSiQqESmnJJxomjSi8HNehIcAE4ynWVc3JgcYyiZEEZsudvmYC3qLaAke5caYv
+	GECeEeh0ZNX2cpPpBPTyNm5NQBukRnSQ3kbq7eKggnWnUbbDkEAPdEW6WUDLeau52I8LTTBye9o
+	Fd9m0I25z2FeBn6GMuZphRMlElCx+lZHx0MUotrhnHwVGTVvbYgPpUxr5wtQ7zQINrq6d1Kdkb9
+	b9IndLWkL6vMPnhD8i2oeeQtPa1RBhBh5dG1MEw+DV4JfnKT/OwTKfZIwMJQoUE8lVAEFwXtqEm
+	WC3EeUdlxAdPUntz/bWdk9UC14a+Pt6EAJc2bPmWW5IbZ5Gja08kZsEVWqpLXIa/sBOYJml00td
+	91L9VQz6h7WiylWK87Xgg3kvVHr0DgI/0rZ4hhrn2Lj24fQFCBZrcHQ/vDXROVH57r+FQHVnvxY
+	BTkRamNY3pSayp+fyIHTmMqy98wEcc9cd16ABgxbyXS8=
+X-Received: by 2002:a05:600c:4f83:b0:4bb:5c5c:8130 with SMTP id 5b1f17b1804b1-4bc368754a5mr113560755e9.5.1797263504159;
+        Mon, 14 Dec 2026 07:51:44 -0800 (PST)
+Received: from [192.168.1.182] ([193.9.15.111])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28ae4e83sm324195495e9.3.2026.12.14.07.51.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 07:51:43 -0800 (PST)
+Message-ID: <9adf8bde-1dfd-4b5a-9120-2c1efc5ac3ff@method-b.uk>
+Date: Mon, 14 Dec 2026 15:51:42 +0000
 X-Mailing-List: v9fs@lists.linux.dev
 List-Id: <v9fs.lists.linux.dev>
 List-Post: <mailto:v9fs@lists.linux.dev>
@@ -59,63 +90,112 @@ List-Unsubscribe: <mailto:v9fs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:v9fs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117171958.2982801-1-dhowells@redhat.com> <20261117171958.2982801-15-dhowells@redhat.com>
-In-Reply-To: <20261117171958.2982801-15-dhowells@redhat.com>
-From: Xiubo Li <xiubli@kernel.org>
-Date: Mon, 14 Dec 2026 07:56:25 +0100
-X-Gmail-Original-Message-ID: <CAOuZWzwcs7=uDd2hMK_Pipp=oH1EKE1yyghjGn7b7pmiFN7Hgw@mail.gmail.com>
-X-Gm-Features: Aa3M54pZbs1mrEql0wjK7g-6O_ks3XmvCCnSBeS5VnzVK2bAE3tOEq-L5kJ32uo
-Message-ID: <CAOuZWzwcs7=uDd2hMK_Pipp=oH1EKE1yyghjGn7b7pmiFN7Hgw@mail.gmail.com>
-Subject: Re: [PATCH v18 14/17] netfs: Switch folioq to bvecq
-To: David Howells <dhowells@redhat.com>
-Cc: Christian Brauner <christian@brauner.io>, Paulo Alcantara <pc@manguebit.org>, 
-	Matthew Wilcox <willy@infradead.org>, Namjae Jeon <linkinjeon@kernel.org>, 
-	Marc Dionne <marc.dionne@auristor.com>, Stefan Metzmacher <metze@samba.org>, 
-	Eric Van Hensbergen <ericvh@kernel.org>, Dominique Martinet <asmadeus@codewreck.org>, 
-	Ilya Dryomov <idryomov@gmail.com>, netfs@lists.linux.dev, linux-afs@lists.infradead.org, 
-	linux-cifs@vger.kernel.org, linux-nfs@vger.kernel.org, 
-	ceph-devel@vger.kernel.org, v9fs@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
-	Christoph Hellwig <hch@infradead.org>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] 9p: fix data corruption with writeback caching during
+ concurrent stat
+To: Dominique Martinet <asmadeus@codewreck.org>,
+ David Howells <dhowells@redhat.com>
+Cc: Thorsten Leemhuis <regressions@leemhuis.info>,
+ Pierre Barre <pierre@barre.sh>, ericvh@kernel.org, lucho@ionkov.net,
+ linux_oss@crudebyte.com, v9fs@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Linux kernel regressions list <regressions@lists.linux.dev>
+References: <20251227083751.715152-1-pierre@barre.sh>
+ <1667424.1771432276@warthog.procyon.org.uk>
+ <e2c960ca-7b29-45e1-b650-849fc357f8b0@method-b.uk>
+ <av2r8RSBGsPlDPPG@codewreck.org>
+ <e1ebced6-011d-497e-88c2-349fa5e2a54f@leemhuis.info>
+ <9e81be06-d779-47c4-8058-85ec4da66688@method-b.uk>
+ <axhzQFYqapjVVEUZ@codewreck.org>
+Content-Language: en-US
+From: Michael Mulqueen <mike@method-b.uk>
+In-Reply-To: <axhzQFYqapjVVEUZ@codewreck.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi David,
+Hi Dominique,
 
-I ran the series (vfs-7.5.netfs, with both of Christian's folded
-fixups) on top of the ceph-client testing branch, in a KASAN + lockdep
-kernel against a vstart cluster.  14/17 needed a trivial context fixup
-in read_retry.c there, as testing doesn't have Paulo's read_retry
-fixes yet.  What I covered on CephFS:
+Thanks. The hang reproducer is below.
 
- - kunit: bvecq 42/42, iov_iter 17/17.
- - Buffered reads and writes on 10 file sizes from 1 byte to 64 MiB +
-   4097 (page and bvecq-node boundaries included): sequential read,
-   random pread with FADV_RANDOM, random mmap reads (read_folio) and
-   partial writes into uncached files (write_begin).  Mounted with
-   default options, rsize=65536,rasize=8388608,
-   rsize=16384,rasize=1048576 and sparseread.  All data matched.
- - fsx without mmap (20000 ops), fsx with mmap (~29000 ops; stopped by
-   my timeout, as the OSDs in the VM are slow) and fsstress: no
-   miscompare.
- - netfs read retry: ceph never asks for one by itself, so I made it
-   return short reads for readahead in a test-only build and fed the
-   retries through.  That exercised netfs_reset_iter() and
-   subreq->bvecq_pin across bvecq nodes: 3888 retries without fscache
-   and 1408 with it, with all data correct.
- - fscache (PG_private_2 copy-to-cache, then reads from the cache): no
-   difference from the same tree without the series.
- - fscrypt (iov_iter_get_pages_alloc2() on ITER_BVECQ), with and
-   without sparseread: all data correct.
- - failslab on kmalloc-512..4k in the reader: 10 bvecq_alloc_one()
-   failures in rolling_buffer_bulk_load_from_ra(), no hung reads, no
-   locked folios left behind, and the re-reads were correct.
- - The bq count in /proc/fs/netfs/stats was 0 after every umount, and
-   there were no KASAN or WARN reports.  Lockdep switched itself off
-   partway through (MAX_LOCKDEP_CHAIN_HLOCKS, hit from btrfs on the VM),
-   so it didn't cover all of it.
+It runs 16 concurrent O_APPEND writers against one file on a cache=mmap
+mount while another thread stats it, and prints "completed without
+hang" if it gets through. On unpatched v7.4-rc6 it hangs with all 16
+writers in the D state, with one waiting on writeback:
 
-Tested-by: Xiubo Li <xiubo.li@clyso.com> # CephFS
+  [<0>] folio_wait_bit_common+0x134/0x360
+  [<0>] folio_wait_bit_killable+0x18/0x30
+  [<0>] folio_wait_writeback_killable+0x2b/0xa0
+  [<0>] netfs_perform_write+0x138/0xaf0 [netfs]
+  [<0>] netfs_buffered_write_iter_locked+0xf6/0x120 [netfs]
+  [<0>] netfs_file_write_iter+0xd6/0x1a0 [netfs]
+  [<0>] v9fs_file_write_iter+0x1b/0x40 [9p]
 
-Thanks,
-Xiubo
+and the other 15 are queued behind it in netfs_start_io_write().
+
+The requested patches will follow shortly.
+
+--- concurrent-hang-repro.py ---
+#!/usr/bin/env python3
+# Run as root; needs diod.
+import os, shutil, socket, subprocess, tempfile, threading, time
+
+base = tempfile.mkdtemp(prefix="p9h.")
+exp = base + "/export"
+mnt = base + "/mnt"
+os.mkdir(exp)
+os.mkdir(mnt)
+
+s = socket.socket()
+s.bind(("127.0.0.1", 0))
+port = s.getsockname()[1]
+s.close()
+srv = subprocess.Popen(
+    ["diod", "-f", "-n", "-l", f"127.0.0.1:{port}", "-e", exp],
+    stderr=subprocess.DEVNULL)
+for _ in range(100):
+    if srv.poll() is not None:
+        raise SystemExit("diod exited")
+    try:
+        socket.create_connection(("127.0.0.1", port), 0.2).close()
+        break
+    except OSError:
+        time.sleep(0.05)
+else:
+    srv.terminate()
+    raise SystemExit("diod failed to start")
+
+opts = (f"trans=tcp,port={port},version=9p2000.L,msize=524288,cache=mmap,"
+        f"aname={exp},uname=root,access=any,ignoreqv")
+subprocess.run(["mount", "-t", "9p", "-o", opts, "127.0.0.1", mnt],
+               check=True)
+log = mnt + "/app.log"
+
+
+def poll():
+    while True:
+        try:
+            os.stat(log)
+        except OSError:
+            pass
+        time.sleep(0.05)
+
+
+threading.Thread(target=poll, daemon=True).start()
+
+for _ in range(24):
+    try:
+        os.unlink(log)
+    except FileNotFoundError:
+        pass
+    open(log, "w").close()
+    subprocess.run(
+        ["sh", "-c",
+         f"seq 1000 | xargs -P16 -I@ sh -c 'echo xxxxxxxx >> {log}'"])
+
+print("completed without hang", flush=True)
+subprocess.run(["umount", "-l", mnt], stderr=subprocess.DEVNULL)
+srv.terminate()
+shutil.rmtree(base, ignore_errors=True)
+
+Cheers,
+Mike
+
