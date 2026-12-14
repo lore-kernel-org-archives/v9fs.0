@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.210.214.84
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269657;
-	b=cG1lTwBr0ysKUk34bI/fAHOXmNsNn/LgBT7FF5j0/9EkrGDImU2riT89+JYLo6s1Pjue
-	 MJYdOMwrEcDf2IA6J4PNyJ+66X/LI4rMZXO9Gei9ewFUfQ6vj57uv/YpYOXNA4OGxOYC4
-	 hxZitLtdiwB3qsL+d8+rlBoEjuPjIAT/dNkZrrbdxPbJjiQzHwDX9lFIAZD9kJbLkmHaP
-	 DDccL23ysGpv+/qp46ZpzsrWvXjT4WW17/G7XxiK09vnUbabs+WZ2SIrtXi9xVtLQTXdz
-	 98YtD9N2x16/Gs+2acnte7V3U2egaiUepLny4GBx3y6dfY1KCTvqv9G04CoeRvk0zuQ==
+	t=1797281352;
+	b=KCrbqz83dNdUM/0qR+yPaRzDcYEPdgm78v3Z0hnde1jfDakR++wk23U6iBSBqLpuVYs0
+	 irlInLwDDZDwAVrYPGrFPm3xMTF673B7JcPNNWuzvmA9mQA+U7GkBvhJ9GSGu8ItElFae
+	 qpRfRmUcFeKpuQ00xuG5rjzYiaQO8SOp/9CE6p46u/uleVRfjvtG5E0oL2367j2qFer4a
+	 XCNpKl6tD5ziS5JsqkF2BQsMU4Tzt39HNWzaMP2yA5f1UpvcxJvbZL3E2VriV+0I4AEvm
+	 fDTs6Qpnr7klQ8g3jMe+seE230Kcnh/ODzDCIDUm9VCMgYGAS/Q4UeSBqEMyj8q+s3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269657;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4o1dE1F+q8o5J3q6uiIQDLhpKAtOwROoWWdFrA4YQ3M=;
-	b=zF4lDnWLSgCq05P9ggOjsA70yQidOSPhbG+3DCIsnn14s7fpLAEWYcURklYw5lXjBUSC
-	 hJqCEo1KxJXJ9AWNfzINwvxYi/k5ZkX/dhh9O1JTqJMLYirKSY+yXP+anl5QHxZg7haNo
-	 a42l2bHsVuenBl2PDaLOq2CzRKETxmjwLjQhwJklPzDCba7fwib0RHc5g0VWCxECbNjzt
-	 HR0BweOBi5naRT9K8oqZ9PXcy94q3sK0DHYIAtoQvln0FDD16qZ1wKVwDP2aTnKcpPCMJ
-	 WPU80DoADz5B8ZsMZ8Ll/jC1OQmrVp8HwnlbwGWFgo8JrWgJwHqOB2A3+1sNvsQjIjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281352;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=E16qQaKIXrPvauHcnCvmzni2P9t76fNoYjWsBIQg/oA=;
+	b=ncAIfy3UCGQCNH7IOgRyFGNGp5WLfj/hmUCCbd+gwvRKC9DrtBlLv/rprvBjXq+Tmpxu
+	 n6A9YVSjDeRobxhr9KVdQqXQLIY9uGQl8x/qoZjt26EllL5S50QFCSsk6nJ0tO7Vmi+fJ
+	 TETc+XD9v8H1qYnWz8INpmcwtcfdkXZItBJ3r+XwugiapIUbpEHQ86tPKF/8+S66jRODO
+	 Bnpv49mkMEeMfbTElyxEChdVF6FeujrEyy5bOYn3dc6HrYsvDlZ+jgmq65oxnQ5092R7O
+	 Xc3KMd5WgWzxhMybv9KWFMLSihm0Dq8bmtJpVGj5xh+wfWKrSbCdWHMkMEXOJO9oFiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMz10HvY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=codewreck.org;
+	spf=pass smtp.mailfrom=codewreck.org;
+	dkim=pass header.d=codewreck.org header.i=@codewreck.org header.a=rsa-sha256 header.s=2 header.b=PuWzBUxy;
+	arc=none smtp.remote-ip=62.210.214.84
+Received: from submarine.notk.org (submarine.notk.org [62.210.214.84])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55162606A31D
-	for <v9fs@lists.linux.dev>; Mon, 14 Dec 2026 17:34:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 884D9606A33C;
+	Mon, 14 Dec 2026 20:49:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 884D9606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codewreck.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codewreck.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMz10HvY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3C151F00936;
-	Mon, 14 Dec 2026 17:34:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269656;
-	bh=4o1dE1F+q8o5J3q6uiIQDLhpKAtOwROoWWdFrA4YQ3M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BMz10HvYAUE9bSeyLrfgyWdIuPIefDScf+Na5neudyzOtazaYdAwu2oO4njlhpqWx
-	 MRJ6Jzvv2Sg5Pgk7FvD60gt9NuaAMmZPwNybtCRGYmkArNiUkm8cpHPVUzTwG6OwUO
-	 HA0bC63vLwIkMNIDD+ZXpyKI45S37+41kmBSedwctACUk9T1oKuJlN50WhvFxT3OCk
-	 DqZ+B51iNG9GCbXBv/JoXhwdnaFhtsGqTxt2y8ZTUL68Z7IvsL/j+AsqcWVwRc1Ws7
-	 1qMjcjGbl+T7bE+b8vT5MA6DB5vWcDdImI0if1KH39/lEABuUVeH8hYMhssiz90cMj
-	 owQM9t2ysy9Ng==
-Message-ID: <sashiko-outbox-269167@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/3] 9p: fix i_size corruption with cached mounts
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michael Mulqueen" <mike@method-b.uk>
-Cc: v9fs@lists.linux.dev
-In-Reply-To: <20261214171426.1490134-1-mike@method-b.uk>
-References: <20261214171426.1490134-1-mike@method-b.uk>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=codewreck.org header.i=@codewreck.org header.a=rsa-sha256 header.s=2 header.b=PuWzBUxy
+Received: from gaia.codewreck.org (localhost [127.0.0.1])
+	by submarine.notk.org (Postfix) with ESMTPS id CF96614C2D6;
+	Mon, 14 Dec 2026 21:49:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=codewreck.org;
+	s=2; t=1797281346;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=E16qQaKIXrPvauHcnCvmzni2P9t76fNoYjWsBIQg/oA=;
+	b=PuWzBUxyC5uhdXnXJ6KahsBRTiybmAf4VPQBj/4zOVEs5iAkJcQ5m/cPJnzBbDde/7n0uA
+	7MPV1PsxQpSkUTWMtHI+s/scS1zs6+IJKyQXcgN1d0d4FVbOWNGwjuUjHb3UdYcvh0b8qT
+	UdrBimAFhapK4dmc8gDLudRG559zV+3fOX1jRV0gw3HEKIRlZGRBYojm4pt41HJqcuqCMC
+	egCWG/p/SbzwY86yyiKDJMQUqHxBjxkEf/Dc5LsetGbOfWOrdAECyC3t4mUe8TNQ9mI8hE
+	/bbt2Xh+hJJJvbTyY2NZGBQmE/qQKIJz69gVU5WpwZk6Idt9afBMke/wzClbWg==
+Received: from localhost (gaia.codewreck.org [local])
+	by gaia.codewreck.org (OpenSMTPD) with ESMTPA id 54184085;
+	Mon, 14 Dec 2026 20:49:02 +0000 (UTC)
+Date: Tue, 15 Dec 2026 05:48:47 +0900
+From: Dominique Martinet <asmadeus@codewreck.org>
+To: Michael Mulqueen <mike@method-b.uk>
+Cc: David Howells <dhowells@redhat.com>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	Pierre Barre <pierre@barre.sh>, ericvh@kernel.org, lucho@ionkov.net,
+	linux_oss@crudebyte.com, v9fs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Linux kernel regressions list <regressions@lists.linux.dev>
+Subject: Re: [PATCH] 9p: fix data corruption with writeback caching during
+ concurrent stat
+Message-ID: <ayBWL9F3zFlR0F4s@codewreck.org>
+References: <20251227083751.715152-1-pierre@barre.sh>
+ <1667424.1771432276@warthog.procyon.org.uk>
+ <e2c960ca-7b29-45e1-b650-849fc357f8b0@method-b.uk>
+ <av2r8RSBGsPlDPPG@codewreck.org>
+ <e1ebced6-011d-497e-88c2-349fa5e2a54f@leemhuis.info>
+ <9e81be06-d779-47c4-8058-85ec4da66688@method-b.uk>
+ <axhzQFYqapjVVEUZ@codewreck.org>
+ <9adf8bde-1dfd-4b5a-9120-2c1efc5ac3ff@method-b.uk>
 X-Mailing-List: v9fs@lists.linux.dev
 List-Id: <v9fs.lists.linux.dev>
 List-Post: <mailto:v9fs@lists.linux.dev>
@@ -59,18 +79,27 @@ List-Unsubscribe: <mailto:v9fs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:v9fs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 17:34:16 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <9adf8bde-1dfd-4b5a-9120-2c1efc5ac3ff@method-b.uk>
 
-Sashiko has finished reviewing this 3-patch series:
+Michael Mulqueen wrote on Mon, Dec 14, 2026 at 03:51:42PM +0000:
+> Thanks. The hang reproducer is below.
 
-- Patch 1: no issues found.
-- Patch 2 ("9p: fix data corruption with writeback caching durin..."):
-  11 potential issues (1 Critical, 3 High, 5 Medium, 2 Low)
-- Patch 3 ("9p: fix NULL deref in v9fs_vfs_getattr_dotl()"): 1 potential
-  issue (1 Medium)
+Thanks!
 
-Detailed reviews have been sent as separate replies to patches 2 and 3.
+> The requested patches will follow shortly.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214171426.1490=
-134-1-mike@method-b.uk
+And thanks for this as well, Sashiko had a lot to say as I expected it
+would for such a patch, I'll have a look and ping David on IRC for both
+issues.
+
+Regarding your follow-up patch fixing the null deref I think it's fine
+to keep separate to keep authorship straight (as long as I mangle in a
+Fixes tag before sending to Linus), I'll try to keep it that way unless
+it's too much effort at some point (e.g. due to previous patch being
+reworked heavily by someone else)
+
+Either way it's really helpful, thank you.
+-- 
+Dominique Martinet | Asmadeus
