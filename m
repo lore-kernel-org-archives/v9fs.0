@@ -1,93 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.0
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797416222;
-	b=IIIyRHqFHqUu2L5Td1X+JaDnCBrVjjXzHk0FjNP9/lo0eh4ZS3/S3paUkK1aitKrWz6z
-	 4zPHHbClqPJaoMSXjtrn6fmCvaeN+6D9l4Y5/qrEtSkUSEhAULB6UNaiP+wQd4x34vb3A
-	 Q9to25pT31mKCTAFv9lIG81MoIzWM7QWeBOP5pUkFC4N1r3v2Rrrt3V/50/edi9rQk89c
-	 05Xe4iSoXqbKVnKVyWgVyUtkN/QaBp+fvg+BO4Nsnu0jCtXyswTC/x0M6Vb4JAKlh2vzy
-	 jyJNCk9xxKacFosRF+/v8LaQrL07FVmpvTfrIB4aVW19vMmcQVZksdjQBvcdrxPxlPA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416222;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=sQtowwiKuFfyH8V/QGzN+toS0OCVWqxDLrh6r5S1te8=;
-	b=aihYF468t9lN5tAmyzZIpDxrzrgz0/OKZ1hXSUxaLRU2bMjagc8kxFyjA51Xhzxvptea
-	 cRgYHkIFyHSFWRnF7Sb5/5XGYF9c51L9USBFxlo9l2vCbHdkYXaz0Opy9H7/2Yc1n0SYI
-	 x9NzBHWLg7tuwNadNbZVm4uQud/lKvhvG8D1FQNxCAXQzmRZXMJpk7dTwoYWwWSsQVHAq
-	 cGoZtFy+vF255I/a+BmeEEENWmAWbyVArs/VxB9JDRSoFJnBKC/bM9xn9jq7+fsWj1jhX
-	 h1T5cudazvzr2V3JJHmY7z/dmvX1zMkscMvQn0JFTH+ellT3EBYbHc0+zUdFsDzaP9w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b="MNdY/HFj";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.0
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazolkn19010000.outbound.protection.outlook.com [52.103.66.0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797426940;
+	b=beKODyMFVQ8ONv1rpc1N1Be/6QJgwz6UDN6eBalnkGQpvaextiCWzV6+RLP/g5OghzNK
+	 UtYirpG2NBX64hgjU/2kAbjF8wexGFK7K5UkYpEw2Fmnf3uz7LABeJtDTgyfxcyV1iTao
+	 63J9vj4b9LHs7y9N0sVZI7tnJ0g1FKDwF/AkpUdwfVM5L7hr8ZI9BWBlBX9ZL7an4SiX0
+	 9T+psSQp3gc8VUdD9hy65CYVAgZPsDGuTlUmWqxJZyy/oyORYOkiyKHG+ME2FQ3Xy6+rY
+	 cXN4bA1ZN81lcOg7iI93x/C+2Zl6ivi5CNe4cagLjJJV4XVNwylFutCEzAqPQs0hmaQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426940;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=PHklkqrKULlAPTIE3JOGaU4pjmWJCLCKEgoo95p6IFc=;
+	b=MHklTmU4YR8PhX7wTcsHqk0eNroqNbkLIJmw+qxhurSUjk64txP669mhCteLiB1fVHZ1
+	 7yj1U9gjwa5rmYf/EoN22KNJudVeVAo14V4b9B5Ui6O+zpbTbrEK7AiVlYPHQ8jXZwA7K
+	 n9yjGjtRDpBQUhRUeva2x5cQ2/NtiTCZhRFzlnooWzJwo+Hfhqc6U8pHejFWUqviYK+Xy
+	 G56BpcHePBZx9ZAMNzL0WBWhp3K8JX97uk81hlHtz68hG5usp3KdQ/r6qKwLrEEJJyg1P
+	 LswegDMiDqHHG2qI9fhSo7yuTD2MK0JAT/ejc/RdGjjMnnFyclIbhZ+124jjD1bTHQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCFF8606A338;
-	Wed, 16 Dec 2026 10:17:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCFF8606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=MNdY/HFj
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VaMLrnHSt2/UVr65wJ5gJiwInOXKXkZsOMEfFiD0b9incAWQb+bfwsu8P/PgOaynO8mpyKR9ek/oRFEbkNEw0MhsnWyGBci4UyWolellXr5x2YAPVt8txCQa+eKdixfjKAy2JhaCB0nGZOJ7xF69FcvGCx4ex0vu3MIaoUiG2jW695mKxaHwcqpMHnTpQESYTmQvXO6yEwifzNYpBCoD2UFzplfIjIqKhZFVUAWh2eWC6gSwAUeeNLvCbMiKk3LFqEzZiomMfoXQL8+ddrlY4qft6K/rZDWOPpNR7fzP+KyI/n0OCvdsmL41HOavFZ8xiIQxFQapf/q4aB8m25IkYA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sQtowwiKuFfyH8V/QGzN+toS0OCVWqxDLrh6r5S1te8=;
- b=OJJsCdy5FQSn53JLrmnkZL3pO3qlKJ3yMzG6piYHKYOmAEXCE1NKGQP+9fu255XPbMCvVMd6Vd0M2DvbSuX1suLZqCVl7CFHMxrSeEtoBbA5AETFi5c341neclx2/wyucsnfpZHarXzgDmuc60wLqg21d7W+PScSFcbqXkaI9U8of7fI/Ip+u7bX2mU4x0oasDnSUvEHRfcmb8SVaF7SGmS0Kg59Ez6HcY/PSfEfG+hkFUdh435xY4e3XwbLUDkOzzeTLDzgJgTLrJLgJxPi33hjLj8V35MpdYlLeIiz2Il5DppKnaBSbGoB31qrmFAxynq/8T0Ty+fUSGC6Uh3WRA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sQtowwiKuFfyH8V/QGzN+toS0OCVWqxDLrh6r5S1te8=;
- b=MNdY/HFjjIL/U+rwP6IVX/6uNreZBRiSYYLYYGX89JRPHDzrI9N/QLDpGINhAAMxKmaHSKaY0vpIIbvjRtt9GSN4bAhzZD2PsJyFi1d9S/E2o3kfpTehMSi7Cp25Fv2gMr/orVk+tjTO1gOS0NdJ/Cz9gyGCZIWpx4yMTSDMKKdeCULJiqnVGSoDWHCGmgbB4Kr3wc2KiA9jpOtGwvpofu8y2oi7NSyKZmwp7eH5ZrgAB6Pw9wYUwvTYDZQ3h444hrMRGs+nrtF47ixqu7YdMeiVl8O4AeVGns62kmDJovfH2EOuWZWbMEpB8qJp/95O3DiFOCVkO7jgNTf4odVmEA==
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
- by OS3PR01MB9383.jpnprd01.prod.outlook.com (2603:1096:604:1cf::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 10:16:57 +0000
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 10:16:57 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: Re: [PATCH] 9p/trans_virtio: set up the channel before finding the virtqueue
-Message-ID:
- <OS3PR01MB10251546B1C99CD0CC660BFC6E75E2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-To: <oss.patchbox@gmail.com>
-Cc: <ericvh@kernel.org>, <lucho@ionkov.net>, 
-	<asmadeus@codewreck.org>, <linux_oss@crudebyte.com>, 
-	<v9fs@lists.linux.dev>, <virtualization@lists.linux.dev>, 
-	<linux-kernel@vger.kernel.org>
-In-Reply-To: <20261215182251.3099912-1-oss.patchbox@gmail.com>
-References: <20261215182251.3099912-1-oss.patchbox@gmail.com>
-Date: Wed, 16 Dec 2026 10:16:53 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: SEWP216CA0128.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:2c0::12) To OS3PR01MB10251.jpnprd01.prod.outlook.com
- (2603:1096:604:1e1::9)
-X-Microsoft-Original-Message-ID:
- <7940afc1-d55d-44ef-892e-d7602044d02d@milk.local>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382CF606A337
+	for <v9fs@lists.linux.dev>; Wed, 16 Dec 2026 13:15:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 382CF606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-86622c42ff7so365114a34.1
+        for <v9fs@lists.linux.dev>; Wed, 16 Dec 2026 05:15:39 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797426939; x=1798031739;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PHklkqrKULlAPTIE3JOGaU4pjmWJCLCKEgoo95p6IFc=;
+        b=RnDuWQfxLAJpqsaQ2JYW1eMXAJ1a29WwJ5QLbCSQL7WWFP3WO4z0/uX8ne2rOZ6lda
+         aQsJDjwiTKoAKTBSzDxLSeuhfjPIC/3ZX2PvkLZsq7uYR6p7JhJFYVJvhckA8qmgcG6f
+         WZ1QYelULYbasYX0zpKwPrFWX1747opMmsyp2o+aG1Q5TL7pTb/YyjJ5xAl5a2RzxShf
+         P/bnBRCBfj7Gz6B0SaHQSNd48sFmctkl0/ZsgTAtj+c1GMbSbVKYs0XN95YLkC3jYKzo
+         +/YxfGYqoXSXM+N7s4jmAt6slXz/Yx1C/FlzRtktXEUzgSQKtP2j4vtsIp4/qUaaQbA6
+         ndGA==
+X-Forwarded-Encrypted: i=1; AL+hErEIABauxJalvHpBfrxLlEUBNfwf3jdNMz5tNN9fhXRUt5PB401m54yEwYfBzD7Z/1xX2uQ/@lists.linux.dev
+X-Gm-Message-State: AB4q+uEroVSA66/dQBaKWRWSysrdAs9aJ7Bf9aru7r6b0csvRUky/KDa
+	nAb+oH3E3G8ATS97IGNMRSSVBg0O94y0FjYMdmfRG9UiIbaAp/2rous2s7PiUcp6WTC+22hZoUJ
+	2nkWqwZSMsXhH1DZ24oA8iT65EOP6yvo+evhx4Uih8EEGWefYoQ/pT96USp4=
 X-Mailing-List: v9fs@lists.linux.dev
 List-Id: <v9fs.lists.linux.dev>
 List-Post: <mailto:v9fs@lists.linux.dev>
@@ -97,159 +58,133 @@ List-Unsubscribe: <mailto:v9fs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:v9fs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|OS3PR01MB9383:EE_
-X-MS-Office365-Filtering-Correlation-Id: c2999e03-804d-45fe-941b-08df5b5db6e8
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|55001999006|24021099003|25010399006|4140399003|41001999006|24121999003|22091999003|25031999004|19110799012|5072599009|16041099003|6090799003|8060799015|15080799012|23021999003|12091999003|40105399003|53005399003|3412199025|440099028;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?dGhuUXNkbXppRVM3cUowNHJITFFNYmFVNjB3a2VjcE9jeUFOdVZ3ZmpFWWRp?=
- =?utf-8?B?K0xGUGxNOWhFS3dDdUo0bldtQmpXdEJSRGljTGZ1VHhLTG9wa0F5b3JpVVpa?=
- =?utf-8?B?M05IMmRwckVIbU5yTDhzd25QS0JGRXoxVDRMdkdmd2ZDdHNBSU5LY0c4dlV5?=
- =?utf-8?B?aTZoUWNSM2hseHhJNmFUUmh0blhISXgvdWdQK3dVTU1UeFZsTGNIYjVyT1ZI?=
- =?utf-8?B?THVOQzlNcGtWN1V4cTcyZ1hPbkdMS01zVTNKOHQ2YVJ1UGltZmFucWFqVC85?=
- =?utf-8?B?dGJuSTgrOUJtaERvZWhQWFFNckZ2SStEQjhEUE1OY1VwSjNibzV6RmRUNzNT?=
- =?utf-8?B?RzhwZjNUcVVIRXVVci85QWVDVlVFWEdrS215eDlTN3NRVUM3Znk4WHZvK2Yz?=
- =?utf-8?B?cHVQZm9PQXNPM08weXBvb1hmcW1JeXFqTUowLzVXK2VqZkxzZVhpWkk0QlE2?=
- =?utf-8?B?dloyb2dRUHpDelZLRTlydXFWaUFBWWpQOXJ5K2t1ZmRRTEFjUFliVkNYSTZF?=
- =?utf-8?B?R1pDT3JTMTJIcVJpVGxybTAyTSs1TkFDVXF2c01hT0o3dDNPUWxxSFpGaUsy?=
- =?utf-8?B?L004dlREbnFXVkYweEVYR0swNmpZV25SMUF0RGZqNENzS3BZeDQrL2tHMk00?=
- =?utf-8?B?dHVrNU1nQ0dTazFaenBGeXAxMTZQN09jL2QrZmlmSXJCSHV0anhjTThNNWgv?=
- =?utf-8?B?eDRWTTBkMWVjSEZvWE15cDA1M2ovQVVzaDdHVmkxTnRPcGQ2eW1BS0R1R3Jz?=
- =?utf-8?B?bzd6cFlxUmpQdktENjFNUS85azJQS2Y0STgrdFpMTCtRN1laSStkZkZyM0Ra?=
- =?utf-8?B?UnR0NmlrNG5OWWVjSkJVWUpBYVNpelpvaC9QdXluZ3pDRFFCVGF2L3gwUFJ3?=
- =?utf-8?B?U3lja0VDeVdaQ0xzOS9SZVh3MlhtNHJWK1JyM1VsVkpBVTBvTUhBelp0Y3Fz?=
- =?utf-8?B?QmppUkJ4K0RoSHBGditJRlZDVlI5Ylk5eVcyUk1zRHZwUGM4eHYya1Z4ZXp4?=
- =?utf-8?B?K3dCZkpHYk52dEtHa0xwV3BQVXlhZ09WSmVtNmVsRGVQci9iR0NxUFFmUzha?=
- =?utf-8?B?OGY1ejVCV0pUNjk1ZHZ2aW8rTGt2dTlWK0Y1WnpmTXFrT2htM0k4R1B0STAz?=
- =?utf-8?B?eXpLbFNHcGZlNGVnaVNERlJOekowUjdrc3VTNU9ORmVvTXREcTNvU0xublU4?=
- =?utf-8?B?TjNSYTlMY0xFRkh2T0l4VEhaNVQ3K1JLYTlwRis2dHJmRFFtNTlmVnFuWmtL?=
- =?utf-8?B?NTlSRTdMZFVwMDVNM0pkWnl4U2VKdUNmV3lIdXNoS0xwQzNmS2g5NHEybGVB?=
- =?utf-8?B?R0w0MnU0OGp5MW5Pc25LNU9NT0dHSU5OazJDNjJLOUtCYzZtR0Z5c0pvTjli?=
- =?utf-8?B?T0R2S2tXZXZOb05ia2VlNG03aGVpYkp4MEFtUjlnczJETjc3U3dVd1pONmQ3?=
- =?utf-8?B?cytkTGptVS96ejBQNTJtVTFqUlRtRzI1c3YzYk8zOTNrVklOaFlOdE12UUJE?=
- =?utf-8?B?ZkhYWjhLZTFzb2N3YnN0a3ZVNFlXSmFGMGhMeWN4bVhqcitnS0t3NHRpQXR1?=
- =?utf-8?Q?ZWBR10actqJ2vt2Ahpv/z7B5fmJd5QKiTtmv2a6Rim/mxu?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?OG5SaEZnTTlPQmVKN1VxS0U0UmdBbTJaYUZsZ0ZXTHhSOE9sM3hnSDZMR1g2?=
- =?utf-8?B?WUttSHdSRWc1UEszK1JyZXBFdXZOaG41ZnhPZkd4dHU4RGtabTYycndrRGpt?=
- =?utf-8?B?OEZoakcyTnFnMC95YVo2cXo3Nk5ZVlRFWmNZQThLcm9pdWlzbXdDbEhJSXVF?=
- =?utf-8?B?NklXNU4wazQ1YXRiOEhmcE9HV2NYVDdxQmMrNnBUQTlnSnBXaWp6V2gveGFj?=
- =?utf-8?B?bXNMcjQwdGlGeEp2djNQTGZXQ1N0bG5ZaHc3ZzVRUElaYm9GRTdtYmRLUHFG?=
- =?utf-8?B?ZmVJd0RROE1qeWZ1NGVYcEZGQlk3TG12MEJsV1VJV3lrWlAzbTdPdjJURGEr?=
- =?utf-8?B?MHdSVlozSXpXbWVLR0dIdzlDTUVmdC9kZnBIVTNqbW95bFM3SEp1YkRoa0Mw?=
- =?utf-8?B?VVdHZEhGZ00rNEhqZ1crYWpzVDR6YXhSdEZ6RW5PVW5jMjdYajU5UDNZb1NB?=
- =?utf-8?B?YXdiMUZHa1lucDQzc3h5Nk8vaXlwMmFCN1VTR2VJaWhSYm1GRm5oVkhjaCtM?=
- =?utf-8?B?a3JITlNGRUtodStodWdIZzZQamw3Q0FjTHN0MC9tcU1sS1I2MnFGOGpLT3ho?=
- =?utf-8?B?OTVkZG1Td2RNdGtCRG82cGpWTWhpejkvanBkZStBdVd1My9KcHh5ZzBCbnZH?=
- =?utf-8?B?czlsbkpHMjRLKzd6ZE9sMjN4dm55dThwWFBBczVBOTQrN3pZNFFMTHBtUE45?=
- =?utf-8?B?VzZmVTBqYjREdSt0dGMzOFh0ZXV5MjF4Mlp6MkFESmpOVUNBdDdxelRySDhP?=
- =?utf-8?B?WWpBcXZjTXBiaWhocUpmWkZTRlhVcjJacW80alZBUGpYei80Q1J6YzZnRTVD?=
- =?utf-8?B?TXJNZDU4bWxvUzcycVVmeWNpUnM1cVFUNWVaY0tDM1R4K201Vm1WTW5kNnhK?=
- =?utf-8?B?bjRLRTZ0Slo1QlRsbFRQZHhDdmc5Z3RXTWt6UHV6SHlGY1dXQ1RmN0ZjbGha?=
- =?utf-8?B?UWpsYlNiL1N5MEo4MmZldnJvaGhHRjdIZWxGSnRnSm0vQVpGdjZEMnFzZ2FF?=
- =?utf-8?B?ZERvRGpLanJ3eXJLemFNSFRLcGw5d1lHNXV1WHhpYkx3Y0R0ZE9TOHlRK3lk?=
- =?utf-8?B?MG54a005OHZBUjN2aG1MeFFUNTRJOTQxUXcrNFVudlVTRnBCVE95dlhoVnVW?=
- =?utf-8?B?OE1mLzB3YXovQXF3TW8yT0IrTGY3YlVnR3gyRFlVOVdwK3FTVFUxMGZrMDdV?=
- =?utf-8?B?UElkcGpPNHowQUNUS2w0WCtLOXBUVkhVMzZsWG1TYnhxa1kranM1YzBXcnJG?=
- =?utf-8?B?SWgxZzVtYVM4MEI2L2RYTTZKajcvalBMZ2s0aW9qTG5jczFJUUVGUHNhMHJJ?=
- =?utf-8?B?SFkvWEExVHNCcUpsTFRWN2RlWm9wMURlOVo5UEZ3bDFHZWdaWTZxV1dPS1Yw?=
- =?utf-8?B?Z3QyYnhGTkg2VVdHM0RaaUIwZ0NHTU5ySnJqaDlqV21Fa2U2dmo3alBNUDYw?=
- =?utf-8?B?dklYZVdnQzdZMXVwUnJaR2JhTlFIa0crLzNGQklNSmRPREpzV1lOZVpIWXRt?=
- =?utf-8?B?OGtlcnRpUzZBdXpjMTlLdFVOaTludG5PSWhib1FqYWNYUHlIcUhVTTI1SGdO?=
- =?utf-8?B?MTZFcnVJQXpkdnF1c2FVdm9KRTE4WmpxZklCalI3LzhQWHdsYWtNQkFjYzZ2?=
- =?utf-8?B?UThmNmw4UzQ1VGdNcmlGTjVVcjlkTzN0MmxPajkzQWZiSzl0UnJNU2sya3BY?=
- =?utf-8?B?VlRkbkRNRzd2SzdOY2cxMnJmZnFRRVZmQkp6RjNDa09kMG5rbWdtWTY3Sjdv?=
- =?utf-8?B?cGxlN0dleXNCVUU0QWlDSW9mWHUvQVJwaU9OSzJiMU9ma3ltM2MzTklHVHlL?=
- =?utf-8?B?N203NXByRGlCM3JuREtnMmVsSXA0ajhDekZrUVcwS3FoZ0tyMk1FVXZkalE3?=
- =?utf-8?Q?JoEkqllFi6Ppr?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: c2999e03-804d-45fe-941b-08df5b5db6e8
-X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 10:16:57.0540
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS3PR01MB9383
+X-Received: by 2002:a05:6820:6aea:b0:6e2:2dcf:2cd4 with SMTP id
+ 006d021491bc7-71fedf8cd53mr1557570eaf.16.1797426939197; Wed, 16 Dec 2026
+ 05:15:39 -0800 (PST)
+Date: Wed, 16 Dec 2026 05:15:39 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b228efb.4d0c2b3a.33b95a.0006.GAE@google.com>
+Subject: [syzbot] [v9fs?] [overlayfs?] WARNING in ovl_create_real (5)
+From: syzbot <syzbot+5fd970d204dd5e944326@syzkaller.appspotmail.com>
+To: amir73il@gmail.com, asmadeus@codewreck.org, dennylin0707@gmail.com, 
+	ericvh@kernel.org, linux-kernel@vger.kernel.org, 
+	linux-unionfs@vger.kernel.org, lucho@ionkov.net, mason@kernel.org, 
+	miklos@szeredi.hu, syzkaller-bugs@googlegroups.com, v9fs@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-> p9_virtio_probe() sets vdev->priv and initializes chan->lock only after
-> virtio_find_single_vq() returns, but the virtqueue is live as soon as it
-> is found.  A device that sends a used notification that early (the spec
-> forbids it before DRIVER_OK) makes req_done() take a NULL channel from
-> vdev->priv, or take a lock that was never initialized.
-why are we fixing a spec violation in each driver?
-> Set both up before finding the virtqueue, and let req_done() use the
-> virtqueue it is given, since chan->vq is not set yet at that point.
->
-> Fixes: e2735b772032 ("9p: block-based virtio client")
-> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
-> ---
-> An LLM helped me write and run this reproduction test.
->
-> Tested on 09a36f3815fa (v7.4-rc6) with KASAN, in a QEMU/KVM guest with on=
-e
-> vCPU and virtio-9p-pci. A test-only QEMU change posts a used entry and
-> raises the queue interrupt as soon as the driver enables the queue.
-> Without this patch the guest crashes in probe (3/3):
->
->   BUG: KASAN: null-ptr-deref in _raw_spin_lock_irqsave+0x82/0xf0
->   Write of size 4 at addr 0000000000000004 by task swapper/0/1
->    req_done+0xd0/0x2a0
->    vring_interrupt+0x204/0x560
->    ...
->    vp_modern_find_vqs+0x7f/0xd0
->    p9_virtio_probe+0x1c4/0xab0
->
-> With it, the driver logs "requests:id 0 is not a head!" and the guest
-> keeps running (3/3). Without the QEMU change, both kernels boot and mount
-> the share. This is independent of my "9p/trans_virtio: reset device
-> before deleting virtqueue on probe failure" from 2026-12-03; the two
-> apply in either order.
->
->  net/9p/trans_virtio.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
->
-> diff --git a/net/9p/trans_virtio.c b/net/9p/trans_virtio.c
-> index 9fa63e3ebf67..0a241722cd8e 100644
-> --- a/net/9p/trans_virtio.c
-> +++ b/net/9p/trans_virtio.c
-> @@ -136,7 +136,7 @@ static void req_done(struct virtqueue *vq)
->  	p9_debug(P9_DEBUG_TRANS, ": request done\n");
->=20
->  	spin_lock_irqsave(&chan->lock, flags);
-> -	while ((req =3D virtqueue_get_buf(chan->vq, &len)) !=3D NULL) {
-> +	while ((req =3D virtqueue_get_buf(vq, &len)) !=3D NULL) {
->  		if (!chan->ring_bufs_avail) {
->  			chan->ring_bufs_avail =3D 1;
->  			need_wakeup =3D true;
-> @@ -614,6 +614,8 @@ static int p9_virtio_probe(struct virtio_device *vdev=
-)
->  	}
->=20
->  	chan->vdev =3D vdev;
-> +	vdev->priv =3D chan;
-> +	spin_lock_init(&chan->lock);
->=20
->  	/* We expect one virtqueue, for requests. */
->  	chan->vq =3D virtio_find_single_vq(vdev, req_done, "requests");
-> @@ -621,8 +623,6 @@ static int p9_virtio_probe(struct virtio_device *vdev=
-)
->  		err =3D PTR_ERR(chan->vq);
->  		goto out_free_chan;
->  	}
-> -	chan->vq->vdev->priv =3D chan;
-> -	spin_lock_init(&chan->lock);
->=20
->  	sg_init_table(chan->sg, VIRTQUEUE_NUM);
->=20
->
-> base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
-> --
-> 2.56.1
->
->
+Hello,
+
+syzbot found the following issue on:
+
+HEAD commit:    4ec72f133408 Merge tag 'pci-v7.4-fixes-2' of git://git.ker..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=143b0bea580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=7bf37511ce654f4a
+dashboard link: https://syzkaller.appspot.com/bug?extid=5fd970d204dd5e944326
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=101df3d9580000
+
+The issue was bisected by AI to:
+
+commit e803c82dcdd15e87b48fca1ea8d2cfe6a7ed83d4
+Author: Chris Mason <mason@kernel.org>
+Date:   Fri Oct 16 21:17:21 2026 +0000
+
+    ovl: fix whiteout creation in casefolded directories
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=c26a876e-6bf4-4814-9a4f-a8782e2660f9
+
+AI-generated root cause summary:
+When an overlayfs mount uses a 9p2000.u filesystem mounted with cache=none as
+its upper/work directory, ovl_make_workdir() fails to detect it as a remote
+upper filesystem because v9fs_dentry_operations lacks .d_revalidate (making
+ovl_dentry_remote() false), and falls back to index=off and nfs_export=off.
+During unlinkat, ovl_whiteout() creates ofs->whiteout via mknod and then
+attempts to create a shared hardlink to it via ovl_create_temp() ->
+ovl_create_real() -> ovl_do_link() -> vfs_link() -> v9fs_vfs_link(). Because
+v9fs_vfs_link() calls v9fs_vfs_mkspecial(..., P9_DMLINK, ...) -> v9fs_create(),
+and v9fs_create() skips calling d_instantiate() when P9_DMLINK is set,
+v9fs_vfs_link() returns 0 while leaving newdentry->d_inode NULL.
+ovl_create_real() then sees err == 0 with !newdentry->d_inode and triggers
+WARN_ON(!newdentry->d_inode) at fs/overlayfs/dir.c:218.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=5fd970d204dd5e944326
+
+AI patch candidate, your feedback is welcome:
+9p: instantiate target dentry in v9fs_vfs_link()
+https://lore.kernel.org/all/51afa3ac-24c3-43a0-9ed4-1993635fe9c6@mail.kernel.org/T/
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+5fd970d204dd5e944326@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: e803c82dcdd1 ("ovl: fix whiteout creation in casefolded directories")
+
+overlayfs: ...falling back to uuid=null.
+overlayfs: NFS export requires "index=on", falling back to nfs_export=off.
+------------[ cut here ]------------
+!newdentry->d_inode
+WARNING: fs/overlayfs/dir.c:218 at ovl_create_real+0x97a/0xbd0 fs/overlayfs/dir.c:218, CPU#0: syz-executor367/6113
+Modules linked in:
+CPU: 0 UID: 0 PID: 6113 Comm: syz-executor367 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:ovl_create_real+0x97a/0xbd0 fs/overlayfs/dir.c:218
+Code: 52 53 fe 4c 89 e5 e9 6b fb ff ff e8 b0 43 ce fe e9 b3 f8 ff ff 66 3d 00 c0 0f 85 00 f9 ff ff e9 4d fe ff ff e8 17 52 53 fe 90 <0f> 0b 90 48 c7 c5 fb ff ff ff e9 f6 f8 ff ff e8 02 52 53 fe 48 89
+RSP: 0018:ffffc90003aef9f8 EFLAGS: 00010293
+RAX: 0000000000000000 RBX: ffff88803ed92000 RCX: 0000000000000000
+RDX: ffff8880282acb00 RSI: ffffffff83bb7ae9 RDI: 0000000000000005
+RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
+R10: ffff88804535a41f R11: 0000000000000001 R12: ffff88803ed34b60
+R13: ffff88805668bc00 R14: ffff88803ed92068 R15: ffff88803ed92b60
+FS:  000055557120d400(0000) GS:ffff8880d4451000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f4490000020 CR3: 0000000026fb9000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ ovl_create_temp+0x23b/0x2f0 fs/overlayfs/dir.c:270
+ ovl_whiteout+0x15d/0x290 fs/overlayfs/dir.c:99
+ ovl_cleanup_and_whiteout+0x102/0x560 fs/overlayfs/dir.c:126
+ ovl_remove_and_whiteout fs/overlayfs/dir.c:856 [inline]
+ ovl_do_remove+0xcae/0x1380 fs/overlayfs/dir.c:973
+ vfs_unlink+0x2f0/0xc60 fs/namei.c:5667
+ filename_unlinkat+0x408/0x770 fs/namei.c:5737
+ __do_sys_unlink fs/namei.c:5772 [inline]
+ __se_sys_unlink fs/namei.c:5769 [inline]
+ __x64_sys_unlink+0x46/0x70 fs/namei.c:5769
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f4496d415e7
+Code: 00 00 90 48 83 ec 10 48 63 ff 45 31 c9 45 31 c0 6a 00 31 c9 e8 3a 08 02 00 48 83 c4 18 c3 0f 1f 44 00 00 b8 57 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 c7 c2 d0 ff ff ff f7 d8 64 89 02 b8
+RSP: 002b:00007ffdc2127948 EFLAGS: 00000206 ORIG_RAX: 0000000000000057
+RAX: ffffffffffffffda RBX: 00007f4496daa099 RCX: 00007f4496d415e7
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 00007f4496daa108
+RBP: 00007f4496daa090 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000206 R12: 00007ffdc2127960
+R13: 0000000000000002 R14: 00007f4496dd85a0 R15: 0000000000000002
+ </TASK>
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
