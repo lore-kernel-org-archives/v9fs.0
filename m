@@ -1,73 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447678;
-	b=0ow40UMTa2w+hCg7H//tbnU0Q9DWYQbfudmSBrR8fBC9xc4au6hyP9AQavkjbQXxGhXQ
-	 7PucGHH/baCyMcv04Q2UnjO3kPkyEKxY/X6pRHJTZ66modS3QLxVofc8wwGijNbqC61Qo
-	 Edsurrk3v+y3JqrOMizDLQ9Otzg+slUHGri6t/SwBbP63voGoneHn9nh89SKEps/ioO/R
-	 dG7ph4UCDDws5OHeTTtfHsMsxvybSxwS6soLzcQ5ONVaAlusfwneoeYW3IGOcHKkfhE3L
-	 5/Q7opDGIi4H/yQyseRKW9i3i7t91gcB1tGfHl6yJkzuaYCVN9tRtFkZ5DyOMriPcIA==
+	t=1797483414;
+	b=OVc4C36V2Ufu/peBOOkoxx3zDDkyxgEUnQLohpXbCkn22PvpSca/M7OaM90wwm8HHD83
+	 6CZ9it4x1IsDngPyV+LMsH7qz6ul486j4XyURGN0mw1kzdu0QQMglsR7yw2uJniWmaEdG
+	 j75LP5tKgFQaRIcfHxWeAuO0UsinjuLwZED6XknSxoUEoxF9YROiSg+inqfFfHL9VtgjJ
+	 TUkVt7GYzXrkpLLNTr9cFo5bXczS4anMSE3rJDDAFBc52dUxQzXh9p8lcvAwB2ZZcjsAd
+	 InWKTWfBhFfwiShCewhZB+oU7RDHLtDZ3GKonULzHzwmT/lLSnZYQgT23BctNxKl7bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447678;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=bRgLK04RGfNz0P2YZsAQa0/IGiH/H588kL8HFwgo82s=;
-	b=0zYRIcvelRq0LpZgZWyk6PO+DeGwwyytQ/Bjtrmse+OUAyvPE4DUbn/BEv6fF1atGrV+
-	 F7xyBeZmAfnIUCiJgA+1h1vjG0wBtb7W8yaHceu6nhXjIpe4nzDh5VddKe6kcbYvKGzHK
-	 q9fv07Az8muE2V1tXga9jlOyAmV3v7Zis63Og0U7Ci4CFsK47AQVdQiE69EI8zACv0Br6
-	 E1QZtTmzC/RJKOnlGTcE8OXlkw8UTy3iGjknCzPB/L5tJyFV8m7hDE5yt72YFfADP5MG9
-	 6QKKJaz4KVyhr+WnlD+Cp8W2Oj5aJ1PXjBA/Q97splNSxMs7X4SZ2eN9LsgGeDtmpCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797483414;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=zEsx01FKMAVOQfsuSVFe+LENrPnvZSRVuM3ekNIdfxE=;
+	b=WZZxHXHPjbIxNmatlvhM4gcfPLCi6bvWZVmU4ng+AIs/b6T0LRFuDHnjyDWmM7KS7z9X
+	 XP4M5VhxRY6K4/gojLO3JGtMrGRlhznV2P0ELSjNoRy+pUocumRUfNJDdURABnl7owMoG
+	 UzqKilL2FCWc2FeUoX0wuikLFByja/3lWD4jqye0fLr16nVF5hynWnub84FgfPtPI3+iT
+	 Rs0JT03wz+7LfxvQcjlx9PQqWutxptsttPHifd8cvWlOh74eetxTat26/uxMtPNqfTItx
+	 REuwh3XtWE/R2LtfHglx8fb53hPADS0LbI87O2kTYYjOvYgxK1LEfP0rwmj0r35/s7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtbbgxqM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=78researchlab.com;
+	spf=none smtp.mailfrom=78researchlab.com;
+	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ACDNKMe0;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90873606A320
-	for <v9fs@lists.linux.dev>; Wed, 16 Dec 2026 19:01:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E75606A31D
+	for <v9fs@lists.linux.dev>; Thu, 17 Dec 2026 04:56:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0E75606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=78researchlab.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=78researchlab.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtbbgxqM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 302B81F01562;
-	Wed, 16 Dec 2026 19:01:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447678;
-	bh=bRgLK04RGfNz0P2YZsAQa0/IGiH/H588kL8HFwgo82s=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=jtbbgxqMI8uy3SK6YquHnb4tLyGqWLd1bSdTJfqL1SO0vxADB3DwjcyyW6vm+btlJ
-	 xyJylGb+q0oPyLrMnHSir6BYvV66r+zCh2eEngfxCLSU54zNA9EmJdOZJwQQcou2Nf
-	 EdeLpBcN3mq3Fd/Dwtt1pga/8R1WaZ2oXWbHZH2+JvabKnElDQDPbatUouZLL1XHEL
-	 aXNUCFVMl9YFdNQ5e1B84g7WhbJMohlaRHdITSBfMjT/XtLsDyPsWhv9rZZ3BxqY1K
-	 K8dImF7lEzv0yuJoL30g/SQcc/i1WtQpPgwO6z8KP04b4YbVJjhwnZyCwbMlHqmCov
-	 N0vUJK5P6i52g==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 8E68A780043;
-	Wed, 16 Dec 2026 14:01:17 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 14:01:17 -0500
-X-ME-Sender: <xms:_d8ia5p8L2ZASIIDSrmy0ieMm5LLzQVTc2YVn99AQrE38u3OIi564g>
-    <xme:_d8ia2c9sXEBz9DwmK0-prCKTGpmClElWACFYLwUPWbfgK7gvuvnKRxqB6zy7IClP
-    wEP_5VjoEY-uInNShRABrzfAVXTI3r281TG0LwasIq5JJbMA5HhdJE>
-X-ME-Proxy-Cause: dmFkZTGiyi0EmpGi6FGvh9RrepZEAkJloRbxoGHv+9NDjgQ+22Jc48loFLwuFo2jnPJZiZ
-    1heRua/Zf8GadBkSDrZba9UVv/2oHvO2WL6I1dtsf+0rmJ9HlEV/kpeOBgNroy6exhMz1i
-    187mcEv1370pYZ8WLtk3zNjgb5qic9zB0Qmp2/5RuDrzMfIKq3rMKemMUwG7OGucg7iLWy
-    J+tjoiPuy3pvQb1LoIjRqDN8/53fYunXmJzbL16nXW3LJ2xeB3cNKm+EclaYErwsNjlpRK
-    esYXt4why6ChdaMn7KvdrYMeXSDfqrV5DkWa2nPpZjJE4UXCaZmC7vaKroUj8GHJypC3ew
-    vBPb1u0QZBgUpt++J6GrkJ8KJ9KOh54ur+6IFugGmOx9jFTOoaHueSTxRtCawmTEnnfGN8
-    ZiozUjIDPViNLHfby3uoHAsTAVqS5ncPB/dFm7zvOSHjxO2/8zZmnep0lf25AtoOY4C5Yb
-    0vp09tlNl2JlPRIC7UZND2pDLorJMoeG0b4lsGPg3Da76Dqe1fIWQ3FbVWjMkbRLLTen/V
-    b/JAYFYgFJkunnaypC456o49T/ReeU8HaaOZ4FNBYzhRLvXl6NGFezpbgDIR7Cdv7Yx8XA
-    toXXkP7GxwfmZGQ5RDOfm3/Re19BBha8D7cKldI62TIXmAHuosDT0cF3izFQ
-X-ME-Proxy: <xmx:_d8ia4PwcKYckDqX-IayTwvRJcFmOtxJssbzHX5gYsNT8M5C3uNqSg>
-    <xmx:_d8iawhXnttxyEj9Cz-VI-nsro8dPm3koUPDUbbUpujSi5nd_a3S1w>
-    <xmx:_d8ia-jUhjaR1mihkYi6ryO_2Ebg9Y3JJWYNv_BfNGRWlaayl76fwA>
-    <xmx:_d8ia3Loj_v5wRoiUVign-gZfugC-lU1vdrgVckQ-BAzRTU1VkKWrg>
-    <xmx:_d8ia1lyzVVlL294AmvMWbevB8SmO33j6f08NwMvDehpLm_0vNWOiYOv>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 53E79F6008E; Wed, 16 Dec 2026 14:01:17 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ACDNKMe0
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-15ea896ddc8so390664c88.0
+        for <v9fs@lists.linux.dev>; Wed, 16 Dec 2026 20:56:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1797483413; x=1798088213; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zEsx01FKMAVOQfsuSVFe+LENrPnvZSRVuM3ekNIdfxE=;
+        b=ACDNKMe0Q7oSxJDwSaD0MFP/D6iJL5pN5fB9R/pNm9eWI8mfQ7A1S0lMOHcwRLu7XX
+         mS0wZtyCWr2/C/Wuv+FwKeC7pj1c7PX2MPQr0ai/C393dWtLLEEcA3exFLgrAGtliqoX
+         pbM6O6ILkqwcv7yymiiaYLtLYAsGJyTxCs9QJRgQ0eA7CO6z/ih7WHwkRCr19MnQc/4c
+         c3zwr5tdhNigmc6DhosP8gcNL+rV7KiUhK6cPZHLawsyWgAcMloRVza8D9NqT8kxFuuS
+         a0SU008EerbIUBgfPaQIVKn+74hJGFTWiqcopdECjI3CCJhuHXtQ/fmfAHRnb8v6Ft0P
+         kDJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797483413; x=1798088213;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zEsx01FKMAVOQfsuSVFe+LENrPnvZSRVuM3ekNIdfxE=;
+        b=Ob1B+slKXn6MD2CPIXjrOjwSFQ5sX2x3WB5gPZqvcQSFHGVAMa+qGG1c5kRml/2n9x
+         +7LmAwOVC0qaoGQwCLdOENW9kxSqeqECBjlfgQ4glGjCm3afC7afplm2osRScK5/8UWn
+         XGJwGbRJV5YSDt78JZmEVkpC/8Ogy2b7tnqx3MxMn3BttsBn+d1OGX3PaUdHmQQEMxAb
+         S1IU8cWgco7syplohUNiSRk4JWWEDaXZ5LaXM2hnsD6y0UNfyHtKUlyn8LYXFltzNOE3
+         TOTQyv6NBBlSZn1phfis0j+BZj8MSG9XmcmzX9CwIaWKmeZTCRBFUqcRxjKmufwg2hF5
+         6MDw==
+X-Gm-Message-State: AB4q+uEm7+5q6yK4j9wlPQfl5fwfp47ZKgrZ1o6hJNoOePr6kDpSPVwV
+	tagkgmDDlbP6LH8IauXHjm7zYd05iPNK/El5DIzyZH1/oVEOLDj/K8gOB9l/n5bzpx2ZqqJUNFK
+	6jqLTCpY=
+X-Gm-Gg: AZFdTZe1bSFpcNHuR4LShuEoWyvhET7qYHkktGO0PFWDX7slpB7Ng2xn/xZyHpYaMa5
+	Ufun3GAa3ImHmOqviREEK5J0e3mW6HDazFFa18JSidZbz1kCElPlxaJ643oLIM0hCoYWKl+cffY
+	mhYLYag0vUI5wVbFvLmG1seliv7Y5z8LHFGTuCKNLoMM+mB7Mv3X+HYDv92ZpKeDDYjp8W0a7Cx
+	CigjdoarsNx3FyLYZqiPbNeHtSsct/hWQjSvmyr5phA1TyUJlRMxTnDZuFNpIw2Ejg+GcWsJ0fk
+	h3+RugVcjU8yoYc0HyOUtnF5kf3MfQurJYC9l+IAaa8p/+8d5QNCdw9RaD5z6zYCdq8lLyQUnPU
+	xo4ru9SqCNw7HNn93l2IBhZoqFbVgUnV+Tti2fmeWZbJ7irZtq84KMWaQqfg6UU/07K1H6Ocp5C
+	C58cBEAkT9vzkcx5+jJbwShuY2Fw5TUc6MWsRJzlqmIM5QEeFMH2EZqGknZqwkps8ua7jSHs8Wl
+	mCZ986QRr6MyztYm3YyygroNPEMya9/IrzC9WxRRscK2ZVToK0jXSdEePX9zv22rhqBIuubkWqT
+	ul8wAMJqP/u3q43b4WG/cpkLRVuWPy5ZxM1osWonuCYX6pMm5EK5nSC2PolvG5PsjSp+4Lb8KHK
+	HmZw3VuVNNpWB7+mzOvlyPyk=
+X-Received: by 2002:a05:701a:cbc6:20b0:1b7:7637:250a with SMTP id a92af1059eb24-1bc0788f60bmr599636c88.8.1797483412689;
+        Wed, 16 Dec 2026 20:56:52 -0800 (PST)
+Received: from Dellsktop.tail980dc7.ts.net (mail.purplehound.io. [59.15.227.117])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841dd718sm15636314c88.14.2026.12.16.20.56.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 20:56:52 -0800 (PST)
+From: 78syh <choam2426@78researchlab.com>
+To: Dominique Martinet <asmadeus@codewreck.org>,
+	Eric Van Hensbergen <ericvh@kernel.org>,
+	Latchesar Ionkov <lucho@ionkov.net>,
+	Christian Schoenebeck <linux_oss@crudebyte.com>
+Cc: v9fs@lists.linux.dev,
+	Yonghun Shin <choam2426@78researchlab.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] 9p/trans_virtio: fix request refcount underflow on interrupted ring wait
+Date: Thu, 17 Dec 2026 13:56:21 +0900
+Message-ID: <20261217045621.287964-1-choam2426@78researchlab.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: v9fs@lists.linux.dev
 List-Id: <v9fs.lists.linux.dev>
 List-Post: <mailto:v9fs@lists.linux.dev>
@@ -77,45 +98,84 @@ List-Unsubscribe: <mailto:v9fs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:v9fs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A2SaBTqpr617
-Date: Wed, 16 Dec 2026 14:00:57 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: syzbot <syzbot+5fd970d204dd5e944326@syzkaller.appspotmail.com>
-Cc: amir73il@gmail.com, asmadeus@codewreck.org, dennylin0707@gmail.com,
- ericvh@kernel.org, linux-kernel@vger.kernel.org,
- linux-unionfs@vger.kernel.org, lucho@ionkov.net, miklos@szeredi.hu,
- syzkaller-bugs@googlegroups.com, v9fs@lists.linux.dev
-Message-Id: <1797428446.1.2.0@kernel.org>
-In-Reply-To: <6b228efb.4d0c2b3a.33b95a.0006.GAE@google.com>
-References: <6b228efb.4d0c2b3a.33b95a.0006.GAE@google.com>
-Subject: Re: [syzbot] [v9fs?] [overlayfs?] WARNING in ovl_create_real (5)
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026, at 8:15 AM, syzbot wrote:
-> The issue was bisected by AI to:
->
-> commit e803c82dcdd15e87b48fca1ea8d2cfe6a7ed83d4
-> Author: Chris Mason <mason@kernel.org>
-> Date:   Fri Oct 16 21:17:21 2026 +0000
->
->     ovl: fix whiteout creation in casefolded directories
+From: Yonghun Shin <choam2426@78researchlab.com>
 
-My commit is why unlink hits this warning now, but it looks like the bug
-is in 9p.  With my commit reverted, a plain ln on the overlay hits the
-same warning.
+p9_virtio_zc_request() marks the request REQ_STATUS_SENT before it
+tries to add it to the virtqueue. If the ring is full, it sleeps in
+io_wait_event_killable() waiting for ring space. When that wait is
+interrupted by a fatal signal, the request was never queued, so the
+error path drops the transport's ("reply") reference because no reply
+will ever come.
 
-Removing a lower file was already broken with a 9p2000.u upper.  Without
-my commit, rm returns 0 and leaves the file there.  With it, rm fails
-with EXDEV, because 9p2000.u can't rename across directories.
+The caller, p9_client_zc_rpc(), then sees -ERESTARTSYS on a connected
+client and calls p9_client_flush(). Since the status is still
+REQ_STATUS_SENT, p9_client_flush() calls p9_virtio_cancelled(), which
+drops the same reply reference a second time. The caller finally drops
+its own reference in the reterr path, so the request takes three puts
+for two references:
 
-[ ... ]
+  refcount_t: underflow; use-after-free.
+  WARNING: lib/refcount.c:37 at refcount_warn_saturate+0xad/0xe0
+  Call Trace:
+   p9_req_put+0x18a/0x1f0
+   p9_client_zc_rpc.constprop.0+0x32d/0x810
+   ...
 
-> AI patch candidate, your feedback is welcome:
-> 9p: instantiate target dentry in v9fs_vfs_link()
-> https://lore.kernel.org/all/51afa3ac-24c3-43a0-9ed4-1993635fe9c6@mail.kernel.org/T/
+The second put frees the request back to p9_req_cache, so the last put
+runs on a freed object. If the object was reallocated for a new request
+in between, the stale put drops a reference of that new request and
+frees it while it is still in flight.
 
-The bots tested this one, and it gets rid of the warning for both ln
-and rm.
+No special privilege is needed: an unprivileged user with read access
+to a virtio 9p mount can fill the ring with concurrent zero-copy reads
+from many threads and SIGKILL threads waiting for ring space.
 
--chris
+Only mark the request as sent once it has actually been added to the
+virtqueue. This is done under chan->lock, which req_done() also takes,
+so a reply cannot be processed before the status is set. An
+interrupted ring wait now leaves the status at REQ_STATUS_ALLOC, so
+p9_client_flush() does not call ->cancelled() and the reply reference
+is dropped exactly once, by the error path in p9_virtio_zc_request().
+
+Tested on current mainline (7.4-rc7+) with KASAN and a QEMU 10.0
+virtio-9p share, running the reproducer as uid 1000. Without this patch
+the refcount underflow warning triggered in 2 out of 2 runs. With it,
+3 runs (1300 kill rounds in total) produced no warning and every
+reader exited.
+
+The issue was found with an AI-assisted code review, and the analysis,
+fix and testing were done with an AI coding assistant.
+
+Fixes: 728356dedeff ("9p: Add refcount to p9_req_t")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
+---
+ net/9p/trans_virtio.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/net/9p/trans_virtio.c b/net/9p/trans_virtio.c
+index 9fa63e3eb..efd642c6b 100644
+--- a/net/9p/trans_virtio.c
++++ b/net/9p/trans_virtio.c
+@@ -467,7 +467,6 @@ p9_virtio_zc_request(struct p9_client *client, struct p9_req_t *req,
+ 			inlen = n;
+ 		}
+ 	}
+-	WRITE_ONCE(req->status, REQ_STATUS_SENT);
+ req_retry_pinned:
+ 	spin_lock_irqsave(&chan->lock, flags);
+ 
+@@ -526,6 +525,7 @@ p9_virtio_zc_request(struct p9_client *client, struct p9_req_t *req,
+ 			goto err_out;
+ 		}
+ 	}
++	WRITE_ONCE(req->status, REQ_STATUS_SENT);
+ 	virtqueue_kick(chan->vq);
+ 	spin_unlock_irqrestore(&chan->lock, flags);
+ 	kicked = 1;
+-- 
+2.47.3
+
