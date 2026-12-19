@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698392;
-	b=omKMofyYHssWXgvJIfnf50ROt8zcmexXZ6s5+Rth5lKKIXQ1gEkIS2GedWKiBxQ3s5je
-	 oMtKWbpTlRKXOzFHeQqJ+BGiG0FXFnyzWUuXJjK2lwTOmAIPCFUtorjXE+vTIGyjlPg7b
-	 5k8QnyHMfp7Ju9Soq+jgz/tFjiCyxxABgsme9D7IIIWE7emPQ/ECWibq92DGLYorx9sAs
-	 8F2BHT04BZ0LdAF/g+6IRECrAySoiD/9t2uSQvIOGzInfIo0zAA87IQ6PbCH0nK10oKEc
-	 /1J7lDnPWXiDyvpXQJAlF25o0FxYR0/W5uVQMQZirDcgaccWA5T0E8EJ+BvmkFxYTxA==
+	t=1797698394;
+	b=xtGSJHpokeVlSoeZ+lTFica9U3yM4irvRNkUNhoVTAYOEYpue9j7GrVKFuVdqZuLeuS0
+	 xApshLRCwLuGXgTSUu01Ck/sWr4nqSpGQl/mV/MI99c7XXtSmGs/MrIwAGbsb7Oy3Qe8P
+	 JIYs45NzkDgLG6+KWV7pV7Q93N1Mb+jT4Ki5RQDcgGUmstgImdyOSlMK6qMYUCTX4951x
+	 aDlX2ue3kJ2o08QCYh4zkPdFlFT6jU+Wma55fdtpSvq4iQ+J0XXADsodNVYZTCwKQdoF4
+	 wiJgXsdq95murcDS4PKT2ht4z9pLHcesyfgfFMeRNIAGX07fK0RIHT7XHDa+hg1Tdww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698394;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=e79HPmrOlJggb0RQwdtVyubNebfEg94dDNOSzBdgxK4=;
-	b=B9VyZp4GoZ2He2QcZZLKNCRNjEvxWm/3Q5zNo12u7Ama2dDNgfV0eK01Q4OqSZK8A1G/
-	 17cjbhG02Y3c3cn3gZHX3Yzs7LhwVfgJ03rEIYdjnOgr9xsttjKiVYV0KK8xaEo/VJ17O
-	 Dn8K7qoRWs+M9j8eYfYRZFAta3uVNhzAGR/aqS6AGyeOMvBc9KM2o3UtPOhdotGH02DQF
-	 ygVtterjmvgb6n6AS7slMMoxbLytqUQWNArzrJqTlcMLOGUn0Eq3VI8JgQVuJ4ObwVERx
-	 USRe+JhzbSz0tyHC4eoyiAG6lwYKlUcSdmKaiaOdBs8lbzp+onkcs+UNfhYYEKoiBnw==
+	bh=laygipWft+fdehC09s3bBJqcfGOPw0hw7GRxcbjGiz8=;
+	b=mYgKFaQvCRXFdbhAXsTBUAh5WvnYLCFKWTr2wW9itu1S7in0RFBIwsYOJm1tnNS3XDPE
+	 w8P96+/EjwBC/nG9qTzrdLH94DYJU2x+Li0OjsJAJLkBD91Zge7Puiw0p67cxlOqpz8jw
+	 cp+EQzE/QY09b7ADtCMyVcMN+wpHUhlFQWx60oBQHh8K21UuvtP8LApbBJvF0ufoN/5u6
+	 6A6iL/AUaAwBd91qJAwpxHSWJkduUCyz2VEygA4WAen9hBa+DAEPoRragYoKxJGde4J3J
+	 /yJavdDd08nbW2etODX4u1UBECQwFoBoSFTmCgJNjspojvtYiGMYFK+XiQeQWHrBOIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jFP0J7Sh;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0nIHFMo5;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06721606A32F
-	for <v9fs@lists.linux.dev>; Sat, 19 Dec 2026 16:39:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06721606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2527C606A332
+	for <v9fs@lists.linux.dev>; Sat, 19 Dec 2026 16:39:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2527C606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jFP0J7Sh
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f03f3631b2so16005245ad.2
-        for <v9fs@lists.linux.dev>; Sat, 19 Dec 2026 08:39:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0nIHFMo5
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f045b921caso16724665ad.3
+        for <v9fs@lists.linux.dev>; Sat, 19 Dec 2026 08:39:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797698391; x=1798303191; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797698393; x=1798303193; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=e79HPmrOlJggb0RQwdtVyubNebfEg94dDNOSzBdgxK4=;
-        b=jFP0J7ShgTpJo7MKR4pbQ+Nzvx6T0NPG/BHAZFtw1KBzRVZca/lb2Z6xYbkpAqwxon
-         Ic0X/YA8di4zz1D2e/M5xvcemtpsoCAQeHJ6wJmbEYZobH9dw/TKUYnQGCgdLS5sufNd
-         FjTdeNllOVXYv/aR7KhHz0gKf4smpManhemaxy0z7X+q47IY+6TYGSwn9d3z3N67k5nS
-         gVjLxtOu5gT68za/tFfIPJXXNurXwwBYdWSc4VsT7VpmIdazqoT9JKeQvYMFbC1zqtRN
-         RZvRNyEi18kZjB/IE/WYFjI36zaes3kkhNszsxtJwO0doycC47AG7eW7mhjBWYt1l7WY
-         +ajQ==
+        bh=laygipWft+fdehC09s3bBJqcfGOPw0hw7GRxcbjGiz8=;
+        b=0nIHFMo5as/TpBQI/uVNqbmebtOn6cVd11RU27nIiwqnBUIa5MsehosOfO2MSceePu
+         3A1gC05xgGFyyLK6PwpjHpCf7PR8NNFvvxEfqecjQwZtDwYiuSmHoh7RbbxMJ4GkgX4Z
+         f51nJ1WPnO30zAFOPIv2sCPhCensrd861+T234MNWZS9DVqPkzZm9Mv8S+R78P5CgHbm
+         lVNfRj3+rMX+lEqfCOKU+zPVxD8g+ewEYvLm5TQFf79lmcr6yvfdLVdJwUQDtY8NEaOu
+         5loBrWZCDFCSp8iyILRcFQ9gN2F/PNeoQ3cwrTpVuFSRV2nlHc39kS7kPhecwnjDBjJ7
+         ue5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797698391; x=1798303191;
+        d=1e100.net; s=20260707; t=1797698393; x=1798303193;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e79HPmrOlJggb0RQwdtVyubNebfEg94dDNOSzBdgxK4=;
-        b=LzUZIA2ICyDP9piD5LdsgcBaw6mj2Lufx8aGuq2UwE7a8BkJQQTqqL9Zgm0d3ru6wO
-         fDxQVbeXr5vZPI3e4cVQ+jUljibMaIjTPP5mJDts/4UkDVafBQBwIh5Tt0Z704FxnOGw
-         MZZhgjh/Y8Z7GVf0/x7HsxPz865SVtwQwr3+RBArc+YGlVkfEfXM6VCPWehVkdDnhWya
-         qm9DOPAaN1lwkMiBuUW5FlXuyo6mYrNRtdmXvCcNkPZnU0ChRhp9M/xCe+Fn1nSsmWvO
-         3guHlPD81ZCQT4jt0GOaEGGNfFZ0ZzykzpxGvRoffKlqO7Hn5+YnlCUX8keSbdF+9pVE
-         PlUA==
-X-Forwarded-Encrypted: i=1; AL+hErFoAiGc18d4jcupoWqrg+vzX0nDK6iU2jxkOzYbDRqNpjUXqHqDvuJIffKKlqenEps/XThM@lists.linux.dev
-X-Gm-Message-State: AB4q+uGONQLtSNC2EOvAm9Jo00Js64ZwuTb5LmSJcpGDLxrFRIaEG62b
-	AKAu5NUcNqx/aG/R2pFHrW47hfWnaAQ6B15NyUKYFqR4dtXLs43tg1rY
-X-Gm-Gg: AZFdTZeEiNBJFbBuW/PbMDwa5W0GEgIgQwTvFhWjR0y2lOzG8xe0hAve5JDduk/lN+H
-	nrks/HwBL05SPJ/elvhdjTKsBpcpv0vtUYC41hINY8b/aNseX2iysbiEFNyjienWe0dOhTHfo/7
-	R1jm7LJ4wIKjXaN7J1IvwYkOWVr7tojVfyZKke43ElmJUH9C+Edn7yL1c1LitSZ0Nw88tYTS3U4
-	D5dcFRdZwyJIVC8j7pTjx6guVUQE6P3my+r8ycER69yW3mFG38be0QFSr/nZ8bQU/5oIIWY5Z3n
-	H64eXIyjRYraieTsewMKOWalnhfhqq9HgK+4lNc/fKH3hiL9nQByGnJyAtGFyUfrchQYkIN0sdm
-	vFCV8YXikOOBgTU2/TZtpPtWSb9LbfbohMCcmj5cdB6WT84/Kb1LMC/o1GfL4nXzoB8sUxOhU1D
-	FoKXMCDvHbOWs6IXtyryVoij8bRiqHWBSkXECwmoZUqxisZrMGK1cCXkzUUBNhgfr2r8HPFS//N
-	Q4j1yxRYt9hzL2Zki30cjptF4BMSabB48qdU0hDMPuJFMtVsKJiVCxTDCR4ambuGUvFrrx3yLF6
-	wmJjXZXynx6CwPESDQ60/cOftYi+2TgmUQvDl74mQ5lQGFJE+fTUjFdqtApPPYBrsqu0F1gl1WI
+        bh=laygipWft+fdehC09s3bBJqcfGOPw0hw7GRxcbjGiz8=;
+        b=tjcJzRcUa0DIbo6YuJPxwuexcKAUIY/fOW0qIPvYDO2OW7BSaiugb8mrkHk4p5hmSI
+         4G8fSbCk3KtXdHnjZn6zWLfnYobcLhKKl+2If7hesxj/q41jeczE0Jzjr7A9RZwKUVQF
+         3I5kFX6DmOODriQMrDJqvTUmVqt7dJ+HmKk6ASiLPb3W0l7zESHZI9hMVJPFs2eFZImb
+         74i+vpppwvpKWePEZs8KXDlGDk5YtSJCCW4SvvoJVhBg1utf0iE8/tIrg8juUu4EsKgk
+         Dir20jZZAG3jiPq1p3oTWzariRAwlYyE70iFZSPYL9aSXFn6Rcug4xEMFT46Jt0kHmU4
+         yBFw==
+X-Forwarded-Encrypted: i=1; AL+hErHe7gE4f8kKvzqaCtRRaU/ZH7D/7kxxaRPWi94Rtym3uPoxBJyBfBfQgWbc8yRtne8owheQ@lists.linux.dev
+X-Gm-Message-State: AB4q+uHlKYG5EOOCfwMiYLqtdHJKDmCJrJcCE5Sn9RyAfN/EL56rp4q0
+	GcseXtv3dEYex6TwgpGVQYQ7uzvwtgk8jzFeUVzokVaMOE5gYfiddn+i
+X-Gm-Gg: AZFdTZc6Vrf4D/d3wQ9JZT5cLojzA9iQhSGVeQGMckRQKwpQ8DXUZF57FScMNIMhtU8
+	wIV9ze9N0qX7Vf4qSFfIl29MtPQxS7ySh9WQpeHwr8R9CuqpPYcJFELQh3DHeae+wj/JqKTZN2g
+	1BY933gqokVd5e2fGrwxOFPvV6tfrbP3R9ZYzp4eVE8dwcVluvaSGD0uho2aBkyRzvjkirYi/2/
+	4jwNfrMTrdxcHFc27g93aLLWH430PUWm3BvKDZw/6MY3o5X8uZRXTS5UN7bl6M80+O6bLFSIUVq
+	+NYSE0Nh9M6WKbnxsIHpgaXar6fnn33KUAZNHEzN1SdP33gEFgKDbq0gAEDLNe3aZOH1hoA0IA5
+	LzALw9MokWp0BQ7rJuBIbpmawjnGpjfRkvLg7leE6g9qO5JE0uopNtGq0yA0rdrSgHj+MFoJkfD
+	4T+xTEPanf3MVsRLZYh9FGY8JekcV8MfvBV8XX2TaSdCQhB3u8qShPZFPYywANwd0Tiwl/agECs
+	Hwp3/xLLBokqG76ypEZI547m+UK88FpM1U8CBshrgiIQW17u5ZvsBrpXOW0Yatb6IKvMwhrp/FY
+	y2PZsOvfYyS/9UB7GE+MZijSP4RXO6yI1wC/mTmR+6ETfQHFJtJ+5pWL65kBlVHEFVSjYYGZ1/8
 	=
-X-Received: by 2002:a17:903:1a27:b0:2f4:9af5:4b9b with SMTP id d9443c01a7336-2f58ccd69dbmr17251065ad.47.1797698391207;
-        Sat, 19 Dec 2026 08:39:51 -0800 (PST)
+X-Received: by 2002:a17:902:ecd2:b0:2ef:f3fc:e610 with SMTP id d9443c01a7336-2f58cce0917mr19097695ad.57.1797698393261;
+        Sat, 19 Dec 2026 08:39:53 -0800 (PST)
 Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51bf4dsm13576595ad.66.2026.12.19.08.39.49
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51bf4dsm13576595ad.66.2026.12.19.08.39.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 08:39:50 -0800 (PST)
+        Sat, 19 Dec 2026 08:39:53 -0800 (PST)
 From: Zong Cao <zong.carry@gmail.com>
 To: Eric Van Hensbergen <ericvh@kernel.org>,
 	Latchesar Ionkov <lucho@ionkov.net>,
@@ -86,9 +86,9 @@ To: Eric Van Hensbergen <ericvh@kernel.org>,
 Cc: Christian Schoenebeck <linux_oss@crudebyte.com>,
 	v9fs@lists.linux.dev,
 	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH 1/2] 9p/rdma: free receive buffer on recv_done() error paths
-Date: Sun, 20 Dec 2026 00:39:44 +0800
-Message-ID: <672dacf7a578a53f7615ce558c60c24ca89b4741.1797697004.git.zong.carry@gmail.com>
+Subject: [PATCH 2/2] 9p/rdma: return -ERESTARTSYS when semaphore wait is interrupted
+Date: Sun, 20 Dec 2026 00:39:45 +0800
+Message-ID: <f28e6e6682a56f0b346503db1e5e22effece7df2.1797697004.git.zong.carry@gmail.com>
 X-Mailer: git-send-email 2.49.0
 In-Reply-To: <cover.1797697004.git.zong.carry@gmail.com>
 References: <cover.1797697004.git.zong.carry@gmail.com>
@@ -103,66 +103,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In rdma_request(), once post_recv() succeeds the receive buffer
-ownership moves from req->rc to rpl_context->rc and req->rc.sdata is
-cleared to NULL.  When recv_done() later takes any of its error exits
-(failed WC status, header parse failure, unknown tag, or duplicate
-reply), it jumps to err_out and frees the small p9_rdma_context via
-kfree(c) without freeing c->rc.  Each failed completion leaks an msize
-slab buffer from client->fcall_cache.
+When down_interruptible() on rdma->rq_sem or rdma->sq_sem in
+rdma_request() is interrupted by a signal, the RDMA transport returns
+-EINTR and intentionally leaves the RDMA connection open (checking
+err != -EINTR at recv_error).  However, p9_client_rpc() in
+net/9p/client.c treats only -ERESTARTSYS and -EFAULT as benign
+transport errors and sets client->status = Disconnected for any other
+error code, including -EINTR.  Because trans_rdma has no reconnect
+path, a single signal arriving while a caller waits for a receive or
+send queue slot leaves the mount disconnected, and every subsequent
+request fails with -EIO.
 
-Reproduced against an unpatched v7.4-rc5+ (d14d00a5fea1, Soft-RoCE) by
-returning 32 malformed/unknown-tag replies to 32 in-flight stat() calls
-and unmounting:
+Return -ERESTARTSYS from both down_interruptible() waits in
+rdma_request() and update the recv_error guard to check
+err != -ERESTARTSYS, matching the generic client layer's convention.
 
-  kmem_cache_destroy 9p-fcall-cache-1: Slab cache still has objects when called from p9_client_destroy+0x2d8/0x4b0
-  WARNING: mm/slab_common.c:579 at kmem_cache_destroy+0x177/0x1a0
-  Call Trace:
-   p9_client_destroy+0x2d8/0x4b0
-   v9fs_session_close+0x49/0x250
-   v9fs_kill_super+0x4b/0x80
+Tested against a Soft-RoCE reproducer on v7.4-rc5+ (d14d00a5fea1) with
+32 in-flight requests and 8 threads interrupted by SIGINT while waiting
+on rq_sem: before the fix, the remaining 32 requests and all later
+stat() calls failed with -EIO; after the fix, the 8 signalled threads
+return -EINTR while the other 32 and subsequent stat() calls succeed.
+Compile-tested on 9p-next (45cf2b26cf26) with KASAN and -Werror.
 
-Copy the full req->rc fcall (including rc.cache, which kmalloc_obj()
-leaves uninitialized) into rpl_context->rc in rdma_request() and call
-p9_fcall_fini(&c->rc) on the err_out path of recv_done().
-
-Tested against the Soft-RoCE reproducer on v7.4-rc5+ (d14d00a5fea1):
-unmount completes without warning and kmemleak reports 0 leaked fcall
-buffers.  Compile-tested on 9p-next (45cf2b26cf26) with KASAN and
--Werror.
-
-Fixes: fc79d4b104f0 ("9p: rdma: RDMA Transport Support for 9P")
+Fixes: 2f52d07cb75d ("9P/RDMA: Improve error handling in rdma_request")
+Fixes: 8b894adb2b7e ("9p/rdma: do not disconnect on down_interruptible EAGAIN")
 Cc: stable@vger.kernel.org
 Signed-off-by: Zong Cao <zong.carry@gmail.com>
 ---
-Note: releasing the request reference taken by p9_tag_lookup() on a
-duplicate reply is tracked separately ("9p: put the request on a
-duplicate RDMA reply") and is intentionally left untouched here.
-
- net/9p/trans_rdma.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/9p/trans_rdma.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/net/9p/trans_rdma.c b/net/9p/trans_rdma.c
-index f4450e779a79..c60a2bb1d3a3 100644
+index c60a2bb1d3a3..e28e6a531516 100644
 --- a/net/9p/trans_rdma.c
 +++ b/net/9p/trans_rdma.c
-@@ -232,6 +232,7 @@ recv_done(struct ib_cq *cq, struct ib_wc *wc)
-  err_out:
- 	p9_debug(P9_DEBUG_ERROR, "req %p err %d status %d\n",
- 			req, err, wc->status);
-+	p9_fcall_fini(&c->rc);
- 	spin_lock_irqsave(&rdma->req_lock, flags);
- 	if (rdma->state < P9_RDMA_FLUSHING)
- 		rdma->state = P9_RDMA_FLUSHING;
-@@ -354,7 +355,7 @@ static int rdma_request(struct p9_client *client, struct p9_req_t *req)
- 		err = -ENOMEM;
+@@ -365,7 +365,7 @@ static int rdma_request(struct p9_client *client, struct p9_req_t *req)
+ 	 * overflowing the RQ.
+ 	 */
+ 	if (down_interruptible(&rdma->rq_sem)) {
+-		err = -EINTR;
++		err = -ERESTARTSYS;
  		goto recv_error;
  	}
--	rpl_context->rc.sdata = req->rc.sdata;
-+	rpl_context->rc = req->rc;
  
- 	/*
- 	 * Post a receive buffer for this request. We need to ensure
+@@ -408,7 +408,7 @@ static int rdma_request(struct p9_client *client, struct p9_req_t *req)
+ 	wr.num_sge = 1;
+ 
+ 	if (down_interruptible(&rdma->sq_sem)) {
+-		err = -EINTR;
++		err = -ERESTARTSYS;
+ 		goto dma_unmap;
+ 	}
+ 
+@@ -443,7 +443,7 @@ static int rdma_request(struct p9_client *client, struct p9_req_t *req)
+  recv_error:
+ 	kfree(rpl_context);
+ 	spin_lock_irqsave(&rdma->req_lock, flags);
+-	if (err != -EINTR && rdma->state < P9_RDMA_CLOSING) {
++	if (err != -ERESTARTSYS && rdma->state < P9_RDMA_CLOSING) {
+ 		rdma->state = P9_RDMA_CLOSING;
+ 		spin_unlock_irqrestore(&rdma->req_lock, flags);
+ 		rdma_disconnect(rdma->cm_id);
 -- 
 2.49.0
 
