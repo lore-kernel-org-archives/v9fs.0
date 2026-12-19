@@ -1,76 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797669751;
-	b=jJXUvsrJFbe6ojZzpDShcWnAQ7Mv8wnonCQ7F0+s6svy3SfnSUdhXgnMmODdQPvMkjSQ
-	 eUmown54GHaxt2yu8BGvpufIE3T4Q/6D7Pn0QSWqcO5BjoJWxW1OMKZeTvBnzGs7X+ROP
-	 s4K1gKQuR6wnX7rf43WzNQaNfzph+dsHwfXJkZ2nBrvQJsMH3zVghlmairscZiTgJrszt
-	 6dRqKS3T5LFWsR7HHiMgxOIFadgD5tZyMgagbb5OMaSVj8Yccix2dhoIxbTZJL8nDfRa3
-	 KgklGL97RuC9+1d0OPSZGuiliScs57YzZ0iHKcSfHNRMkKu7eSiTh6KBDK3zDqY6AfA==
+	t=1797670731;
+	b=PvS03mlc16tQUoLcxvLhF+b+c7sfD/wQijKCKoFc/iH6DHooj/HrDuwcvqYtVTqBrIvj
+	 X4qEMom5b4A/SZREP86zBlzYQbDGIKt6p+dixCFvfqZi/7Ajx1rnJez2rDhWEzbDkhQk2
+	 PGhy3ND00Vyg3LD+4fsx0yPZG1AUGoIJ+k2WRkRNO03Ws3hOAATGNyRZ2ZPHy7pRKkz65
+	 wrqgW03bLhYu9Y5zfTpD7VJ4ttz91c8xwrKBrZiPgjTJcUqPT4IHamOIBU/Uf99VcwJX7
+	 OsdKIbdZQGQWDBkaJaZ2ZiSnI17uVCjBEHcghm+4dx8oOuTWdDEJwpDHov4bDzuJ0RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797669751;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Ol74II9YVdvni3R/sV9R04s9CBm103QrfA+cF9MVePM=;
-	b=obUfkYZaJaB03L4HWf3YgjmpbJMn2SovHNQ8LE2lV+SUGSGweOqAuinVmym8mXUmgDIa
-	 oun+KDciId7fIvCKgq657lUykJrcwEBNQ1peJn88Id4gJ9CMVwc7zuqTDN1rpxIqDenhl
-	 ZMq2uwTF4fxXPKaZFcYvIMRFo8HYIMQ85o/FI7th9G9o3st6+C/MCtz109PfC2nIfDRgC
-	 yYqQWQxGfkMpXzCNS6UegmYtEkEc9LJB8uIVwvdglWvSAHBpZsy2gKJFT0FQVeLVh+GAh
-	 aB2bRR5uXjegGPYAsYQcTLg+pRUKjEvsJT5DJ4DMWHTlCQjkG37xGuZrOH99F5Xm71w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797670731;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=YpyVuY8mXoY7BAI81pSUx1Wtbn9BTvSAR+qKxsbOzB0=;
+	b=nzW4nZGn7KrwOSS9AWtdX4xN5Gy7DszXdegbfXFkEkXB8CyMJGrE+4/Xu6IAIItV4bMR
+	 kY7N+9ayGmQPoPVz+jLP5YuZSnGsXVA8ypwDksR7X3qmxLiY3B+vsjdufOwuJodCOB4ai
+	 Eoe3otjP2Na79Lj4V9CLr7uFvA8i/57YFE2QwcBSTb57czXOHhiOuCg8dtdwXuC11pCAB
+	 +O2x1CYpqx18zaoveEqEwyv0a54hzo5OVZchaoOldSkQ1dTvPYxQgNxgEM1Ec0VuAm0LK
+	 9FZAQ18e4zO82Z3HrGjfqoTlyodScgch9ESl+bmJH2W888/rypmwIXaO8XzKD3N0TSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TOLaY6sK;
-	arc=none smtp.remote-ip=162.62.57.64
-Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSKUHdg+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E21DE606A331
-	for <v9fs@lists.linux.dev>; Sat, 19 Dec 2026 08:42:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E21DE606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673DD606A32F
+	for <v9fs@lists.linux.dev>; Sat, 19 Dec 2026 08:58:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TOLaY6sK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797669739; bh=Ol74II9YVdvni3R/sV9R04s9CBm103QrfA+cF9MVePM=;
-	h=From:To:Cc:Subject:Date;
-	b=TOLaY6sK9xaaWxgAQaLl8TBSaMOeL1jvEAVp84drvua2VTMH/VwMrX5sCD6azkZ9n
-	 s2Zxg1KeCxK1tpWGxU7JnHo/D6sVWtsoRaw6WjSyeifihmD+wGOe0rUPQDsdQRFTym
-	 4RIorGT0sGG10V26NJelEkU//psaSJKJdUeubwAA=
-Received: from server36.. ([2001:da8:b000:6213:78c9:c510:20bd:5ab8])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id A9128C5E; Sat, 19 Dec 2026 16:42:17 +0800
-X-QQ-mid: xmsmtpt1797669737tm12epy5q
-Message-ID: <tencent_82655C4717B2FBBF3E31DD784BA2E456C609@qq.com>
-X-QQ-XMAILINFO: MDbayGdXPuoeurQk+2RpOXTha93mEWrhpDrdjWHouNq3tFhKe0x+XFe1Q5u7mf
-	 dMXn99lRrgSBaFyCjJDV+dDx/HZNKEB9TJqp0y52nZTs0XIDDxdXyXCsUPysrKP1bXRfY9rZz7tD
-	 MLd9JRN9xnBlbWN3uzJEXAjTXQsyLVZNKSpAO7WqrEVofSJXT8JdELuoM+f1ObMoAm8jvjhKwV50
-	 4emjIuzZci8goAvvUL47AeTR262LBnnVFOWlpj1bigfAq+r/+UmA7i3OdUBbdArNpH46hKBmLwZi
-	 GkRnPLhE389m2+2f9T8Wp0fUoTjF369JpX24P6JYLhOkyVIfJJIzJkoENG+c7e5sQCrV0Su9OS4m
-	 Ks+MNRnRWDO/hKIj6bDcybPmsVb9e8gIJYDwtGX6K5uETiuJ77Sfe7mAi1ozjB09M0lrvqLs3p4a
-	 H2AOZGjE91N/+tR6wvmkabedSEP9zJfnL4ERi87mKf05Mak7OXJF+6prXZvdD6dJ6tIIhCDe2Y6v
-	 HCTzAeDEsQvAQqT9w4ywN+LhqSqJEXdF5puiz1NQo08PEV12isgzA+6NvLXDoM1uUWYmuHj4sVw6
-	 KnEz+buTKF8qdCrXXbbNQFieU8yyzjPN+eZ0TcTnRvQmFmIWHecVHFlYKinzFHMuulAUWoF0mbVG
-	 Ke3oOhnrEya96QdlYYM8FREyKwmCo5EKEBxY7Nz/eCAXj4VuyDnObPL9UAbowyFHmayL7dwyrxnj
-	 Omd0fSDqSkEE7JGY32d1+z9mKlF7QVc+NGAkDkahSj8/GMz+GYVSlevF89gf9CfVZb+F/mRnZu9r
-	 heLMlPREZ/BkiVBCBMWAoLLOuSPg05b1zhMQjvMv1UITrqHsB1tY+QRWTjP/3P0PhIF1/XsuqWRK
-	 MrV1WtojKLd8LBl1aBlxyRkSi1kr/gFpGYVr78v8JyYAhzXQQcniat8euTuXOyjnhsLpmvPveMjh
-	 ZcrMrhYJI/ihCuKbo0vxdUOSowvLf2BoSvmZSHXIiIB+fI6D25d5BXNHOGOdrsavnsKA+JdLwt9h
-	 KXv1prMKqadqcmeQoFChZJNZWj2ZNsl3KDDr7Zle+0ZAOZ9aQP1yvUC4x34HRVv3L7vEfqH22Qij
-	 5lthtd6BpqOgy6so1J3maSMMkWFkAh0ANMBDrR
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Syh-Xiong <1850029304@qq.com>
-To: ericvh@kernel.org,
-	lucho@ionkov.net,
-	asmadeus@codewreck.org
-Cc: linux_oss@crudebyte.com,
-	v9fs@lists.linux.dev,
-	Syh-Xiong <1850029304@qq.com>
-Subject: [PATCH v2] net/9p/usbg: fix TOCTOU races in usb9pfs_clear_tx()
-Date: Sat, 19 Dec 2026 16:42:14 +0800
-X-OQ-MSGID: <20261219084214.1722771-1-1850029304@qq.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSKUHdg+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEA2F1F000D9;
+	Sat, 19 Dec 2026 08:58:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797670731;
+	bh=YpyVuY8mXoY7BAI81pSUx1Wtbn9BTvSAR+qKxsbOzB0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cSKUHdg+WQAcSrK9fMh3RNRVYYD6ukKJdcr3+uXpOL2gr0zkRbLpikCuxSNR98UrI
+	 ldg2UmSo2QM0GE5xUhoFTxVBwR9/694R3W/pZs1PKCPI4bsDbDTDJBvgwRdT3Qh794
+	 YJ928Y124tXwcFlLSs5iNHkbJ04ZTdzSOOyJtQhtKivrKBnuXl+zVT5g89LVxLXFqW
+	 P07siXtOQIielOa2AmyZvrnvF+reX/Q5isxStuTTSNb3yXbfttsoLnZxXUi9d9M+UA
+	 Ik5WnWhAuq4v/77xAnQ4IBKPp/yRL9vvjXejF6o970Hiq5BWfe7wVX2dbPkAeCnGYv
+	 kfNYqvzyW5PHg==
+Message-ID: <sashiko-outbox-279245@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] net/9p/usbg: fix TOCTOU races in usb9pfs_clear_tx()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: Syh-Xiong <1850029304@qq.com>
+Cc: v9fs@lists.linux.dev
+In-Reply-To: <tencent_82655C4717B2FBBF3E31DD784BA2E456C609@qq.com>
+References: <tencent_82655C4717B2FBBF3E31DD784BA2E456C609@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: v9fs@lists.linux.dev
 List-Id: <v9fs.lists.linux.dev>
 List-Post: <mailto:v9fs@lists.linux.dev>
@@ -80,271 +59,182 @@ List-Unsubscribe: <mailto:v9fs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:v9fs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 19 Dec 2026 08:58:50 +0000
 
-usb9pfs_clear_tx() snapshots usb9pfs->client and in_req->context under
-usb9pfs->lock, then drops the lock and keeps using usb9pfs->in_req,
-re-checks usb9pfs->client, and calls p9_client_cb() with the captured
-client/request.  Between the check and the use:
- - disable_usb9pfs() can free and clear usb9pfs->in_req, causing a NULL
-   dereference or use-after-free at the unlocked context writes;
- - alloc_requests() can reallocate in_req, so the stale write clears a
-   new request's context and leaks its p9_req_t reference;
- - p9_usbg_close() can destroy the captured p9_client while a concurrent
-   p9_usbg_create() makes the unlocked !usb9pfs->client check pass with a
-   different client, leading to a use-after-free in p9_client_cb().
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] net/9p: missing client check in usb9pfs_transmit() leaks
+  p9_req_t and tag
+- [Medium] net/9p: unlocked complete_all() on send races with
+  p9_usbg_create()
+--
 
-Keep the snapshot and use under the same usb9pfs->lock critical section,
-matching usb9pfs_tx_complete()/usb9pfs_rx_complete(), and protect
-in_req/out_req publication and removal with usb9pfs->lock.
+commit c11c2a56622ab4b76b076defb07253a9fa7b9883
+Author: Syh-Xiong <1850029304@qq.com>
 
-The pending TX request must only be aborted after the UDC no longer owns
-in_req: in_req->buf points at p9_req_t::tc.sdata, which p9_client_cb() ->
-p9_req_put() may free.  Disable both endpoints before calling
-usb9pfs_clear_tx(), and free the usb_request objects afterwards.
-Aborting also wakes waiters on usb9pfs->send, while the completion is
-reinitialized only when a new client is created so wakeups are not lost.
-Finally, p9_usbg_request() rechecks that the same client is still
-attached and out_req is still valid under usb9pfs->lock before queueing
-RX, so a disconnected request returns an error instead of leaking its
-p9_req_t and tag.
+net/9p/usbg: fix TOCTOU races in usb9pfs_clear_tx()
 
-Fixes: a478958f4c11 ("net/9p/usbg: clear stale client pointer on close")
+This patch moves the client and request handling in usb9pfs_clear_tx()
+under usb9pfs->lock, disables both endpoints before aborting pending TX
+requests, and protects in_req/out_req updates and RX queueing with
+usb9pfs->lock.
 
-Signed-off-by: Syh-Xiong <1850029304@qq.com>
----
-Changes in V2:
- - Disable both endpoints before aborting the pending TX request so the
-   UDC can no longer DMA into tc.sdata when p9_client_cb() drops the
-   last p9_req_t reference.
- - Wake waiters on usb9pfs->send when aborting TX and reinitialize the
-   completion when a new client is created, avoiding teardown hangs and
-   lost wakeups.
- - Recheck that the same client is attached and out_req is valid under
-   usb9pfs->lock in p9_usbg_request() before queueing RX, preventing
-   request/tag leaks and out_req UAF after disconnect.
- - Move usb9pfs_clear_tx() into disable_usb9pfs() after disable_ep() and
-   before freeing the usb_request objects, and set dev->inuse = false
-   after teardown in p9_usbg_close().
----
- net/9p/trans_usbg.c | 99 ++++++++++++++++++++++++++++-----------------
- 1 file changed, 61 insertions(+), 38 deletions(-)
+> diff --git a/net/9p/trans_usbg.c b/net/9p/trans_usbg.c
+> index 45b0ea594211c..96cfcaf2cf192 100644
+> --- a/net/9p/trans_usbg.c
+> +++ b/net/9p/trans_usbg.c
 
-diff --git a/net/9p/trans_usbg.c b/net/9p/trans_usbg.c
-index 45b0ea594211..96cfcaf2cf19 100644
---- a/net/9p/trans_usbg.c
-+++ b/net/9p/trans_usbg.c
-@@ -89,6 +89,8 @@ struct f_usb9pfs_dev {
- static DEFINE_MUTEX(usb9pfs_lock);
- static struct list_head usbg_instance_list;
- 
-+static void usb9pfs_clear_tx(struct f_usb9pfs *usb9pfs);
-+
- static int usb9pfs_queue_tx(struct f_usb9pfs *usb9pfs, struct p9_req_t *p9_tx_req,
- 			    gfp_t gfp_flags)
- {
-@@ -96,6 +98,9 @@ static int usb9pfs_queue_tx(struct f_usb9pfs *usb9pfs, struct p9_req_t *p9_tx_re
- 	struct usb_request *req = usb9pfs->in_req;
- 	int ret;
- 
-+	if (!req)
-+		return -ENODEV;
-+
- 	if (!(p9_tx_req->tc.size % usb9pfs->in_ep->maxpacket))
- 		req->zero = 1;
- 
-@@ -297,19 +302,26 @@ static void disable_usb9pfs(struct f_usb9pfs *usb9pfs)
- {
- 	struct usb_composite_dev *cdev =
- 		usb9pfs->function.config->cdev;
-+	struct usb_request *in_req, *out_req;
-+	unsigned long flags;
- 
- 	disable_ep(cdev, usb9pfs->in_ep);
- 	disable_ep(cdev, usb9pfs->out_ep);
- 
--	if (usb9pfs->in_req) {
--		usb_ep_free_request(usb9pfs->in_ep, usb9pfs->in_req);
--		usb9pfs->in_req = NULL;
--	}
-+	usb9pfs_clear_tx(usb9pfs);
-+
-+	spin_lock_irqsave(&usb9pfs->lock, flags);
-+	in_req = usb9pfs->in_req;
-+	out_req = usb9pfs->out_req;
-+	usb9pfs->in_req = NULL;
-+	usb9pfs->out_req = NULL;
-+	spin_unlock_irqrestore(&usb9pfs->lock, flags);
-+
-+	if (in_req)
-+		usb_ep_free_request(usb9pfs->in_ep, in_req);
-+	if (out_req)
-+		free_ep_req(usb9pfs->out_ep, out_req);
- 
--	if (usb9pfs->out_req) {
--		free_ep_req(usb9pfs->out_ep, usb9pfs->out_req);
--		usb9pfs->out_req = NULL;
--	}
- 	dev_dbg(&cdev->gadget->dev, "%s disabled\n",
- 		usb9pfs->function.name);
- }
-@@ -317,27 +329,34 @@ static void disable_usb9pfs(struct f_usb9pfs *usb9pfs)
- static int alloc_requests(struct usb_composite_dev *cdev,
- 			  struct f_usb9pfs *usb9pfs)
- {
-+	struct usb_request *in_req, *out_req;
-+	unsigned long flags;
- 	int ret;
- 
--	usb9pfs->in_req = usb_ep_alloc_request(usb9pfs->in_ep, GFP_ATOMIC);
--	if (!usb9pfs->in_req) {
-+	in_req = usb_ep_alloc_request(usb9pfs->in_ep, GFP_ATOMIC);
-+	if (!in_req) {
- 		ret = -ENOENT;
- 		goto fail;
- 	}
- 
--	usb9pfs->out_req = alloc_ep_req(usb9pfs->out_ep, usb9pfs->buflen);
--	if (!usb9pfs->out_req) {
-+	out_req = alloc_ep_req(usb9pfs->out_ep, usb9pfs->buflen);
-+	if (!out_req) {
- 		ret = -ENOENT;
- 		goto fail_in;
- 	}
- 
--	usb9pfs->in_req->complete = usb9pfs_tx_complete;
--	usb9pfs->out_req->complete = usb9pfs_rx_complete;
-+	in_req->complete = usb9pfs_tx_complete;
-+	out_req->complete = usb9pfs_rx_complete;
-+
-+	spin_lock_irqsave(&usb9pfs->lock, flags);
-+	usb9pfs->in_req = in_req;
-+	usb9pfs->out_req = out_req;
-+	spin_unlock_irqrestore(&usb9pfs->lock, flags);
- 
- 	return 0;
- 
- fail_in:
--	usb_ep_free_request(usb9pfs->in_ep, usb9pfs->in_req);
-+	usb_ep_free_request(usb9pfs->in_ep, in_req);
- fail:
- 	return ret;
- }
-@@ -428,11 +447,12 @@ static int p9_usbg_create(struct p9_client *client, struct fs_context *fc)
- 		return -EINVAL;
- 
- 	client->trans = (void *)usb9pfs;
-+	reinit_completion(&usb9pfs->send);
-+	spin_lock_irq(&usb9pfs->lock);
- 	if (!usb9pfs->in_req)
- 		client->status = Disconnected;
- 	else
- 		client->status = Connected;
--	spin_lock_irq(&usb9pfs->lock);
- 	usb9pfs->client = client;
- 	spin_unlock_irq(&usb9pfs->lock);
- 
-@@ -448,28 +468,24 @@ static void usb9pfs_clear_tx(struct f_usb9pfs *usb9pfs)
- 	struct p9_client *client;
- 	struct p9_req_t *req;
- 	unsigned long flags;
-+	bool pending;
- 
- 	spin_lock_irqsave(&usb9pfs->lock, flags);
- 	client = usb9pfs->client;
- 	usb9pfs->client = NULL;
- 	req = usb9pfs->in_req ? usb9pfs->in_req->context : NULL;
-+	pending = !!req;
- 	if (usb9pfs->in_req)
- 		usb9pfs->in_req->context = NULL;
--	spin_unlock_irqrestore(&usb9pfs->lock, flags);
--
--	if (!req || !client)
--		return;
--
--	usb9pfs->in_req->context = NULL;
--
--	if (!usb9pfs->client)
--		return;
--
--	if (!req->t_err)
--		req->t_err = -ECONNRESET;
-+	if (req && client) {
-+		if (!req->t_err)
-+			req->t_err = -ECONNRESET;
-+		p9_client_cb(client, req, REQ_STATUS_ERROR);
-+	}
- 
--	p9_client_cb(client, req, REQ_STATUS_ERROR);
--	usb9pfs->in_req->context = NULL;
-+	spin_unlock_irqrestore(&usb9pfs->lock, flags);
-+	if (pending)
-+		complete_all(&usb9pfs->send);
- }
- 
- static void p9_usbg_close(struct p9_client *client)
-@@ -485,10 +501,11 @@ static void p9_usbg_close(struct p9_client *client)
- 	if (!usb9pfs)
- 		return;
- 
-+	spin_lock_irq(&usb9pfs->lock);
- 	client->status = Disconnected;
-+	spin_unlock_irq(&usb9pfs->lock);
- 
--	usb9pfs_clear_tx(usb9pfs);
--	usb9pfs->client = NULL;
-+	disable_usb9pfs(usb9pfs);
- 
- 	opts = container_of(usb9pfs->function.fi,
- 			    struct f_usb9pfs_opts, func_inst);
-@@ -498,14 +515,12 @@ static void p9_usbg_close(struct p9_client *client)
- 	mutex_lock(&usb9pfs_lock);
- 	dev->inuse = false;
- 	mutex_unlock(&usb9pfs_lock);
--
--	disable_usb9pfs(usb9pfs);
--	reinit_completion(&usb9pfs->send);
- }
- 
- static int p9_usbg_request(struct p9_client *client, struct p9_req_t *p9_req)
- {
- 	struct f_usb9pfs *usb9pfs = client->trans;
-+	unsigned long flags;
- 	int ret;
- 
- 	if (client->status != Connected)
-@@ -523,7 +538,15 @@ static int p9_usbg_request(struct p9_client *client, struct p9_req_t *p9_req)
- 	if (ret)
- 		return ret;
- 
--	return usb9pfs_queue_rx(usb9pfs, usb9pfs->out_req, GFP_ATOMIC);
-+	spin_lock_irqsave(&usb9pfs->lock, flags);
-+	if (usb9pfs->client != client || !usb9pfs->out_req) {
-+		spin_unlock_irqrestore(&usb9pfs->lock, flags);
-+		return -ESHUTDOWN;
-+	}
-+	ret = usb9pfs_queue_rx(usb9pfs, usb9pfs->out_req, GFP_ATOMIC);
-+	spin_unlock_irqrestore(&usb9pfs->lock, flags);
-+
-+	return ret;
- }
- 
- static int p9_usbg_cancel(struct p9_client *client, struct p9_req_t *req)
-@@ -789,12 +812,12 @@ static void usb9pfs_disable(struct usb_function *f)
- 	if (usb9pfs->client)
- 		usb9pfs->client->status = Disconnected;
- 	spin_unlock_irqrestore(&usb9pfs->lock, flags);
--	usb9pfs_clear_tx(usb9pfs);
- 
- 	if (usb9pfs->in_ep->enabled)
- 		disable_usb9pfs(usb9pfs);
- 
--	reinit_completion(&usb9pfs->send);
-+	else
-+		usb9pfs_clear_tx(usb9pfs);
- }
- 
- static struct usb_function *usb9pfs_alloc(struct usb_function_instance *fi)
--- 
-2.34.1
+[ ... ]
 
+> @@ -428,11 +447,12 @@ static int p9_usbg_create(struct p9_client *client,=
+ struct fs_context *fc)
+>  		return -EINVAL;
+> =20
+>  	client->trans =3D (void *)usb9pfs;
+> +	reinit_completion(&usb9pfs->send);
+> +	spin_lock_irq(&usb9pfs->lock);
+>  	if (!usb9pfs->in_req)
+>  		client->status =3D Disconnected;
+>  	else
+>  		client->status =3D Connected;
+> -	spin_lock_irq(&usb9pfs->lock);
+>  	usb9pfs->client =3D client;
+>  	spin_unlock_irq(&usb9pfs->lock);
+> =20
+> @@ -448,28 +468,24 @@ static void usb9pfs_clear_tx(struct f_usb9pfs *usb9=
+pfs)
+>  	struct p9_client *client;
+>  	struct p9_req_t *req;
+>  	unsigned long flags;
+> +	bool pending;
+> =20
+>  	spin_lock_irqsave(&usb9pfs->lock, flags);
+>  	client =3D usb9pfs->client;
+>  	usb9pfs->client =3D NULL;
+>  	req =3D usb9pfs->in_req ? usb9pfs->in_req->context : NULL;
+> +	pending =3D !!req;
+>  	if (usb9pfs->in_req)
+>  		usb9pfs->in_req->context =3D NULL;
+> -	spin_unlock_irqrestore(&usb9pfs->lock, flags);
+> -
+> -	if (!req || !client)
+> -		return;
+> -
+> -	usb9pfs->in_req->context =3D NULL;
+> -
+> -	if (!usb9pfs->client)
+> -		return;
+> -
+> -	if (!req->t_err)
+> -		req->t_err =3D -ECONNRESET;
+> +	if (req && client) {
+> +		if (!req->t_err)
+> +			req->t_err =3D -ECONNRESET;
+> +		p9_client_cb(client, req, REQ_STATUS_ERROR);
+> +	}
+> =20
+> -	p9_client_cb(client, req, REQ_STATUS_ERROR);
+> -	usb9pfs->in_req->context =3D NULL;
+> +	spin_unlock_irqrestore(&usb9pfs->lock, flags);
+> +	if (pending)
+> +		complete_all(&usb9pfs->send);
+>  }
+
+[Severity: Medium]
+Can calling complete_all(&usb9pfs->send) after releasing usb9pfs->lock
+latch usb9pfs->send.done to UINT_MAX on a newly mounted client?
+
+usb9pfs_disable() runs from gadget disconnect context without holding
+usb9pfs_lock, so it can race with unmount and remount:
+
+CPU0 (gadget disconnect)             CPU1 (unmount / remount)
+usb9pfs_disable()
+  ...
+  usb9pfs_clear_tx()
+    spin_lock_irqsave(&usb9pfs->lock)
+    usb9pfs->client =3D NULL
+    pending =3D true
+    in_req->context =3D NULL
+    p9_client_cb(...)
+    spin_unlock_irqrestore(...)
+                                     p9_usbg_close(client1)
+                                       ...
+                                       dev->inuse =3D false
+                                     (host re-enables gadget)
+                                     p9_usbg_create(client2)
+                                       reinit_completion(&usb9pfs->send)
+                                       spin_lock_irq(&usb9pfs->lock)
+                                       usb9pfs->client =3D client2
+                                       spin_unlock_irq(&usb9pfs->lock)
+    complete_all(&usb9pfs->send)     <-- latches send.done =3D UINT_MAX
+
+Because wait_for_completion_killable() never decrements UINT_MAX, every
+p9_usbg_request() on client2 will skip waiting for usb9pfs_tx_complete()
+and queue out_req while in_req is still in flight.  If RX completes before
+REQ_STATUS_SENT is set, usb9pfs_rx_header() drops the response and hangs
+the RPC, and usb9pfs_rx_complete() wakes the next request early so it can
+clobber in_req.  The unlocked reinit_completion() in p9_usbg_create() also
+has a data race with complete_all().
+
+Moving both reinit_completion(&usb9pfs->send) and
+complete_all(&usb9pfs->send) under usb9pfs->lock avoids this.
+
+[ ... ]
+
+> @@ -523,7 +538,15 @@ static int p9_usbg_request(struct p9_client *client,=
+ struct p9_req_t *p9_req)
+>  	if (ret)
+>  		return ret;
+> =20
+> -	return usb9pfs_queue_rx(usb9pfs, usb9pfs->out_req, GFP_ATOMIC);
+> +	spin_lock_irqsave(&usb9pfs->lock, flags);
+> +	if (usb9pfs->client !=3D client || !usb9pfs->out_req) {
+> +		spin_unlock_irqrestore(&usb9pfs->lock, flags);
+> +		return -ESHUTDOWN;
+> +	}
+> +	ret =3D usb9pfs_queue_rx(usb9pfs, usb9pfs->out_req, GFP_ATOMIC);
+> +	spin_unlock_irqrestore(&usb9pfs->lock, flags);
+> +
+> +	return ret;
+>  }
+
+[Severity: Medium]
+Can usb9pfs_transmit() still queue a TX request and leak p9_req_t and its
+tag when a disconnect and reconfigure happen before TX is submitted?
+
+p9_usbg_request() checks client->status without holding usb9pfs->lock and
+sleeps in wait_for_completion_killable(&usb9pfs->received) before calling
+usb9pfs_transmit().  Unlike the RX path here, usb9pfs_transmit() only
+checks for a NULL in_req and does not verify usb9pfs->client =3D=3D client:
+
+CPU0 (p9_usbg_request)             CPU1 (gadget reset / reconfigure)
+if (client->status !=3D Connected)
+wait_for_completion_killable(...)
+                                   usb9pfs_disable()
+                                     usb9pfs->client =3D NULL
+                                     free in_req/out_req
+                                   usb9pfs_set_alt()
+                                     alloc_requests() (in_req !=3D NULL)
+usb9pfs_transmit(usb9pfs, p9_req)
+  usb9pfs_queue_tx()               <-- queues TX with client =3D=3D NULL
+  p9_req_get(p9_req)                   (refcount 2 -> 3)
+                                   usb9pfs_tx_complete()
+                                     client =3D=3D NULL -> skips p9_req_put=
+()
+if (usb9pfs->client !=3D client)
+  return -ESHUTDOWN                <-- p9_client_rpc() puts 2 refs; 1 leaked
+
+Because usb9pfs_tx_complete() bails out when usb9pfs->client is NULL, the
+extra reference taken by usb9pfs_transmit() is never dropped, leaking
+p9_req_t, its fcall buffers, and its IDR tag until p9_client_destroy().
+If a prior usb9pfs_clear_tx() also left send.done at UINT_MAX,
+wait_for_completion_killable(&usb9pfs->send) returns early while in_req is
+still active in UDC DMA.
+
+Passing client into usb9pfs_transmit() and rejecting the submission with
+-ESHUTDOWN when usb9pfs->client !=3D client under usb9pfs->lock would close
+this gap.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_82655C4717B=
+2FBBF3E31DD784BA2E456C609@qq.com?part=3D1
