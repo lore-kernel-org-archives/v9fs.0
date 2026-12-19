@@ -1,56 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797690680;
-	b=uLyOA/AvT2+9E1dzEQkKtWoFMypaOmShfSUr+/eZzfvEB1BN8ExSly/8rAbl3SYV7nca
-	 f7fiuH7NTiUmVanHkEeI51YKxcx17ndqvvLeQ7b7GWAc8/SnN3Oyysmx4nrKSK955IhKR
-	 wi+uNH98bEBH45qfSM+xsLUgUYn6HnSeGpPXKejHPoVlUkhoLiVGzhUG0uhvdzTqqsdz5
-	 LTcacX1TJeQxPyAS18qfFy/UQ+QyslIRSXBajqEUKvjtIXH/m2EUajea15GDiU2T6v1+m
-	 oUmnIMO+IUcwDWvydeVdmWGsJxLoyR3gzBfRHnX+QtC74K54YMKRPARTnVEpFBfiZIw==
+	t=1797698390;
+	b=YQNxLOeQgGwE5WFE7xprcCTmB7YLgIEn9M1zYCT9w8czZXS1HZrUrIGhst/5B5s7KpnM
+	 vvI7KrlYSY7Dt8b3AxgtHXPT6yj/hbKMiJyUPq00yy8a0ORw1QFZOV1t8b3FbzuRVs6/t
+	 nXvuNsFxWLJ2HaYSjSx5JVPRhomcBg8ovd54dnRKGq5uM4EcBcUaTSgu/a2xZarf37mlF
+	 D9ueOEYzOhDhATCndAMxbY6m2CbQNVnYHvpGZ75LJS9aiRKx3JrXz+mx4SoBSNTCLcHgo
+	 k4dTTWEAl8rldbBewmy3vOVoCWg77tnK5Kfd1a5eg5HWvTzf90jpI2TYWWaQGa4UnfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797690680;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Dy6UqDTg3rhee+OvBsFSotwjlmTZNXCD8JBg3dkZ+zU=;
-	b=JUxzbZ2tyA3XrWVd3eRZ8hdFOT3MI81bYWOPuALniVWOq+RxXA7bXWl7mnEtNyvcxLsx
-	 LnlYiKMoiuexZPbYNR7qrbH+Tf3qf1KdBRidmEIjCsF0Ohx/ozzlw3xX7eyztYl88wXw2
-	 tUa3ief1/TYInxdB054oaY1WHYuR8m5T8VKXlqLo4ldDCWIaMvQRkjUf2ZW1bEtokSSep
-	 BJ5O+5JLq+aOVzegq4aXM9nDfbmLpwXCE9YS+MW9KX0QlaFy3SyiuXyAz5IOaM1FzCStt
-	 9sxxzRIM5h58ru8I5CNkid+faWC373d2QelYSFbbd+71H+0x0xKM8vl8xbbRjmtkQfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698390;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PwP3WCZhvaP4kKAHIwLHbwwtv79EXzNuKZAKiu/11kM=;
+	b=qfSrXkqhDiVhWUj4JFzC1RIPySSfCGz9PaFOHvDTjB+PN7ThQKVWlWwlhfUOMtqWvnVE
+	 /HLnikvKw8S5H/1tHe6uwIjNEVySaD2L6/SaSaSRbYz/Fb8XB1JKG/5/tTSgviJZabmP7
+	 8MEPzqTxKdkFp6X7k+NzZJj4ba7eBNVtt43FxmCTruB5oY8p+4WysEhEJpewqxVgDbSb0
+	 xCl0ydi/P5Qmo1RvaIjZamJcx9w9px8/dIE4h6wq+ftrkeGdeU4SmwPO+1nZZcI0cH1ba
+	 FLu8UJyeNXhOIWa9F2U0GUsukqHy8W1+tNL6/vx4clKbeVn4fhT5K9x2XJqV/uqmh0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgpBqiaE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="g/nd7+X1";
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57AC8606A32F
-	for <v9fs@lists.linux.dev>; Sat, 19 Dec 2026 14:31:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 158FC606A333
+	for <v9fs@lists.linux.dev>; Sat, 19 Dec 2026 16:39:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 158FC606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgpBqiaE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 222F41F000D9;
-	Sat, 19 Dec 2026 14:31:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797690680;
-	bh=Dy6UqDTg3rhee+OvBsFSotwjlmTZNXCD8JBg3dkZ+zU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HgpBqiaEgWTJ+45lisxYvqJQ8GA0W9LmxyCaUnZ2kArQRX9f9CvoxCQ7aQR3b2QNF
-	 Y7mRn1ke4vQei3gtr/6jGY3mhlBYsBJsA34HpzBRCgtLp+hICQAsxl9ttIIXGByyPK
-	 pAyEcVgcXwcI1Wn9xKRtmm+1KEaoY9WItLaC2kVciRhs91+wqUjKrOoJGXNh3wcXGG
-	 vn+MzPS/lTlPgt8yZdkrWJsl81NDKEjYyFLkdMjL33PaQ33g3nCJeqezqDjoTDumy6
-	 +gd2olKxyfDLZPgs6tzw09l3vLBOHuJGTgtlpLwsFv1cUjiflz3rT+A9o7C7Zqx8tG
-	 yB0r3ZR1EAlcQ==
-Message-ID: <sashiko-outbox-279523@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] 9p: instantiate dentry in v9fs_vfs_link()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shiang-Shiu Liou" <shiangshiuliou@gmail.com>
-Cc: v9fs@lists.linux.dev
-In-Reply-To: <20261219141954.58659-1-shiangshiuliou@gmail.com>
-References: <20261219132349.56084-1-shiangshiuliou@gmail.com>
- <20261219141954.58659-1-shiangshiuliou@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g/nd7+X1
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f58417f925so4845225ad.1
+        for <v9fs@lists.linux.dev>; Sat, 19 Dec 2026 08:39:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797698389; x=1798303189; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PwP3WCZhvaP4kKAHIwLHbwwtv79EXzNuKZAKiu/11kM=;
+        b=g/nd7+X12EodSavHYb1g5m4xv0s2vyQFbU0Jt/GnYwbpG6sq+w3ck1nAd2dTf07g/G
+         IW1dmZUYTi53MvAP34/J4GNGuduumfYd3Yru0EyksnYvrKnxO+lR+78kdqkVm9zaH/NA
+         5HHzmLsARvCAHrZPhE17TNwxyisu84qZmZk9o9FWwv428+tXDyLgGj0VNOJNTDorTqlS
+         aN3pkjqJLGmongZNimaa1elk+NbkT/vFJ/TSAQGrejTh8w4/n0Un1he1jBB88xuNgbLy
+         /0ps1ErT6p7nO++z9UzL32z5aCfd4GKPdSRIDuTOnUcpPGAf5laQJlStqBnCbLHqukxL
+         AV2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797698389; x=1798303189;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PwP3WCZhvaP4kKAHIwLHbwwtv79EXzNuKZAKiu/11kM=;
+        b=dvEJpaXIqHCw9qU60/JfnO8SVJr1vhW1P45PdPTC3wIMR3UPWr/CkG9pUXnzhUjGrg
+         0/qLuTa30W8FoVd92hgpsmCBc8jqfdXdqmqJObIFCiM8FVXEw55GS91tQp1LYVukr9hQ
+         0ZmL6ouIkHuAQqv/kWlgk1pgMc4Ll8eEm4SXFFI6VwWMlpmMqt8yEH07ywxkm6W5AO87
+         IwPqUwEBxBn70f55A2NcvrxyxSv09CKdcvYOHw79Vncnlzx3X/IlWb+TnQCxYGCWiC5p
+         rxyj0xa6Cp96QSVtEaYAs1LvM/GAe3n3TPM3XftrVovbTNhmpdrZ8MMoKSyEaIQV8K/G
+         U8Sg==
+X-Forwarded-Encrypted: i=1; AL+hErErffBziSqtc5sn7euBsfmtUwEJ5ujMgFuOx3fasfb8wdztVOgdXU4er3T87CfYhhsK7FOr@lists.linux.dev
+X-Gm-Message-State: AB4q+uGqip4CqGwAUiiFS2XoDt21HsitoIm+JhSQ4ZHRHd65eeL5Ya1u
+	ZdnsBe5n6UJgzEkZ74Vis+njGXweEatNp+K4G6eQeM55nzEaRvfEy0HF
+X-Gm-Gg: AZFdTZc6kINP9NgNyMGBQ07QIKFVEcD1Iv+83hFKSgpDnPsweXkYYmMhRhJcd46y+1R
+	lrYSXlfo3JSPQOGGyznyjtD8m2yPom+X5pxj3cKlLFppZyrsUwG+ke/8HKyy52ZnsJyHUndP9gZ
+	Eq4MN8NPJmSEOhWampLkMRaFMBBlBfVZ8d3fmBF1VhDyQYSGqHqrD+kKsRypZs7py3E7M6o9xNe
+	HV/bD37PupdoZ06GYyclNbIeqPqXkzbIUb9fz+WJ50Eggk06xxqZstsfR51UJfDjDwaowdfqyd0
+	/rQ8js+54r7/blq1aLkXgGhazWmO1dRvbrUlgI6hZilYsKQx7cQ7FL1aGyRpSbX0tHWYlpI1/wT
+	PwzVnqLvaVzoK6OnVTcRdUGCX8HiUQ+oeUSdc8ZNq3goqSIIhWI8dHLN2eU4v4Vrfc0GnDH+hFv
+	uyZ6AuLcGSkTJCQ0Xl7nBEhSF4iXLH2WsRo563ZxD6ie0YAimdMOxoPu29Uv14lZPw9c44kb40T
+	4vPtlgxlvEbg1DDqEn3kT8E7SSGa/CJTx8m1IR1Ztn9vINpWZG6V83JFOXuctAWVk0S/gElJgtz
+	s54hrdv7yWL1hU+rmDGf3h5RPtosE04KFVoEc/ZGfvCK4pWZu8mhm+rOgdA3w+2Fin2j5dtq4Zg
+	=
+X-Received: by 2002:a17:902:cecf:b0:2f3:fc8e:25ba with SMTP id d9443c01a7336-2f58d22180fmr17990055ad.71.1797698389132;
+        Sat, 19 Dec 2026 08:39:49 -0800 (PST)
+Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51bf4dsm13576595ad.66.2026.12.19.08.39.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 08:39:48 -0800 (PST)
+From: Zong Cao <zong.carry@gmail.com>
+To: Eric Van Hensbergen <ericvh@kernel.org>,
+	Latchesar Ionkov <lucho@ionkov.net>,
+	Dominique Martinet <asmadeus@codewreck.org>
+Cc: Christian Schoenebeck <linux_oss@crudebyte.com>,
+	v9fs@lists.linux.dev,
+	Zong Cao <zong.carry@gmail.com>
+Subject: [PATCH 0/2] 9p/rdma: fix receive buffer leak and interrupted wait disconnect
+Date: Sun, 20 Dec 2026 00:39:43 +0800
+Message-ID: <cover.1797697004.git.zong.carry@gmail.com>
+X-Mailer: git-send-email 2.49.0
 X-Mailing-List: v9fs@lists.linux.dev
 List-Id: <v9fs.lists.linux.dev>
 List-Post: <mailto:v9fs@lists.linux.dev>
@@ -60,33 +98,31 @@ List-Unsubscribe: <mailto:v9fs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:v9fs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 14:31:19 +0000
+Content-Transfer-Encoding: 8bit
 
-> v9fs_vfs_link() creates the hard link on the server but never
-> instantiates the new dentry, so a successful link returns a
-> dentry with a NULL inode.  Callers that inspect the dentry
-> immediately, such as overlayfs when it hard-links its shared
-> whiteout template in ovl_whiteout(), then hit:
->=20
->   WARNING: fs/overlayfs/dir.c:218 at ovl_create_real
->=20
-> and the whiteout creation fails with -EIO.
->=20
-> Instantiate the dentry with the old inode on success, matching
-> v9fs_vfs_link_dotl().  Also walk from the parent and attach the
-> unopened fid to the new dentry in v9fs_create(): without its
-> own fid, v9fs_fid_find() can fall back to an open fid belonging
-> to another link of the same inode, so rename, remove or open
-> on the new link could act on the wrong path.
->=20
-> Fixes: b6054793069b ("fs/9p: We should not allocate a new inode when crea=
-ting hardlines.")
-> Reported-by: syzbot+5fd970d204dd5e944326@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3D5fd970d204dd5e944326
-> Signed-off-by: Shiang-Shiu Liou <shiangshiuliou@gmail.com>
+This series fixes two error-handling bugs in net/9p/trans_rdma.c, based
+on 9p-next (45cf2b26cf26):
 
-Sashiko has reviewed this patch and found no issues.
+  1. Free the detached receive fcall buffer in recv_done() on error
+     paths instead of leaking msize buffers from client->fcall_cache
+     (copying the full req->rc including rc.cache into rpl_context->rc).
+  2. Return -ERESTARTSYS rather than -EINTR when down_interruptible()
+     on rq_sem or sq_sem is interrupted, matching p9_client_rpc() so a
+     signalled waiter does not leave a healthy RDMA mount Disconnected.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219141954.5865=
-9-1-shiangshiuliou@gmail.com?part=3D1
+Both fixes were tested with a Soft-RoCE reproducer on v7.4-rc5+
+(d14d00a5fea1) and compile-tested on 9p-next (45cf2b26cf26) with KASAN
+and -Werror.
+
+Zong Cao (2):
+  9p/rdma: free receive buffer on recv_done() error paths
+  9p/rdma: return -ERESTARTSYS when semaphore wait is interrupted
+
+ net/9p/trans_rdma.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+
+base-commit: 45cf2b26cf260ce66b89c390245579527ae60782
+-- 
+2.49.0
+
