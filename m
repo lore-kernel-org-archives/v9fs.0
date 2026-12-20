@@ -1,55 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797772961;
-	b=XJJRK7Ik7m//j/irEnBWHGBDdgMWsWwb6JnLxu6lmqrq6avR/XdzToQoKFdSndI4sw05
-	 3vPM7oyEpHpRXbmESP9bn1ot0zHORipA3Cbf0fnkQQ/Bj/8vbzTYi8N83TWwGNoJ1om1F
-	 uzgcjxfDndOlDSGAS72za9zxbB680mHODZKOo97Fg8XWHgz4q2DORex4aEJiCu8bTORTg
-	 /xggL5rcH3jqxLpFOej9DDm/KWQpc7LfV9rgEjmsKi9314jzoriO6F1khj+DmOLuelJ+T
-	 KdgeZphvGlla43LoXDpGZowYvvoj+2pE0OzDUmgbztXzLHNl03N2+cvqvSLE5MBqC3g==
+	t=1797774654;
+	b=qbWGCITolOb3KzcI9nuSUqlaI0ZYfVAhRrYD1FzULEGET145HIASnZgcwdu1ARYCtwJr
+	 j2MHxykFz/8fzUGhgjeg9DrUrGcVgCVoj4lB+m+WDyLHpNxAD3FSfn/fIsOZ/lgxvggOW
+	 /33MEHMnQYW80UEIe3ftnn9gNW4D5RIgLU+3UNlalCzQ5GCfjZ1AdKEd+b58StUEILbr3
+	 CWX+DYPfi3ZG6C5aMpoL395jsVOo89SY5TiSawi7Cbgy5CcQVesw/JWVLIIhJXjPyysF7
+	 pkxtFwTcxOLKjvsVAXC+8KpLPQaFw0AbkuVLsjWb7ZanjXZuMNrt4MOx30Z2iwr+rzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797772961;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ls90LOHF4hk8x7PnJKHjj0SiOe0jeHKczmoUgtPg0s4=;
-	b=ncUPUbLCothiheduEzFJi1eIrRpol87a/O8xt88nHGKR/zN+zfG4cKjkdgUQvu9eVUh9
-	 7+Nu2gvPiDmEw95I2VzQ/vspWDIxlCKXeo2/FCSWP5d97xIy3ARoloVCo6VIvfscLt1gy
-	 nWScR8NxdNMzvrQsihT9QcMWWVbpBZFHX4XXV2+TDEM9AsseuyQYhf2cwqJWHF/Ilwr7f
-	 IpzHF2YZ73lQCsuu+222DKwx1U0EOD3+Zq4PWE+Z36lXIrYwgnwKyUBqeeShc2vl5I7Q1
-	 Eo1ntzCt7bM6DE5epEhzAF7pVYvK5STHKaQl5WRTs1AYB7R443Mwulw0BDUkZOY8XVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797774654;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=vEbCcbLhGgOdOyTaLe4UI/S7mMXsHsZA/MwUGiwbrnA=;
+	b=FSqxZjhhXL+ZqiHcO54kAm3acOxG05nkJbjB7E3t8Jfk9SG0BTS88R0OiEdB9GF3HtEX
+	 QyWbcPMN0tRC+OVffBba0UJxeRNt+hyvc5ewpmseaQWrJXoRmi5lQzTzAkYQhfwx0uXVZ
+	 Q+4w8qBrqecZ9j5JQuVMJBF2aVjG7n77aieVBqvFElU5MbqT9GhvR/Ni40NIc5POiycjL
+	 Ro8uD6fv2Zu4k2NBMVEmV7W6l1h4OSOfCw/mJ0XItXzX4JEzVVa6sXWYYFkmDDj1h8RRq
+	 x780SYpka8anIUinhZ/xMEmyWBmIcipg3gX88sMHTGUmotCIyabS+DNioYX18YPMCCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PLBCR23R;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=eUhygwVZ;
+	arc=none smtp.remote-ip=203.205.221.245
+Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FAAA606A31A
-	for <v9fs@lists.linux.dev>; Sun, 20 Dec 2026 13:22:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 830E3606A31A
+	for <v9fs@lists.linux.dev>; Sun, 20 Dec 2026 13:50:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 830E3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PLBCR23R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E7B11F000D9;
-	Sun, 20 Dec 2026 13:22:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797772961;
-	bh=ls90LOHF4hk8x7PnJKHjj0SiOe0jeHKczmoUgtPg0s4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PLBCR23RnqDQ3IpjJ3FSie/eijINRlpznBbDJ3aWX+WLzaeS8XdgbNOXWuNqXSqKz
-	 RnNfT37B/xhec+JK1qnVODt3VKSNDC7D+dnQadxd2TVJ7SajcL3Fcs4t1xNc6cOFJY
-	 I03PLsala6dqZQsNEPfRJpIow/QjsG9Gq8w4rFJ8mbYDF41ILTLs26Q4xLzFTn4bKz
-	 TDWkWonM+Age6Ybh07g96F+KsHvGkBFkTZRzlE4U8gm147EVkRhXP1vkg5n+XAvKp2
-	 fBFoH+VD7zmX8Rh5kNIXFNel3YMw/XVeRZxpGiKwEyl7iJm2WacFLQVouw3eb91L0E
-	 /u9SweAtAEf/Q==
-Message-ID: <sashiko-outbox-280366@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] net/9p/usbg: fix TOCTOU race in usb9pfs_clear_tx()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Syh-Xiong <1850029304@qq.com>
-Cc: v9fs@lists.linux.dev
-In-Reply-To: <tencent_F6F7677C9ABAE99780CAE98DFFBB722CD80A@qq.com>
-References: <tencent_F6F7677C9ABAE99780CAE98DFFBB722CD80A@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=eUhygwVZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797774649; bh=vEbCcbLhGgOdOyTaLe4UI/S7mMXsHsZA/MwUGiwbrnA=;
+	h=From:To:Cc:Subject:Date;
+	b=eUhygwVZ2FmhjkzXkkq8DtApDquqJP+CGjUb8QU7s0qAaleF5sppF04tCXyduJi2c
+	 pehheDPrPlLc6d4IamNZG97iHavxcAV/TPdyLTAA4LaayrYlF1tcl/rDZgCNsjJ3vB
+	 Y/FwzHQGx3WIERB8Z+Tin0TJy9V1AClxBVGnVvUs=
+Received: from server36.. ([2001:da8:b000:6213:ed1f:401:9e6:bf4c])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id CAEBA273; Sun, 20 Dec 2026 21:50:46 +0800
+X-QQ-mid: xmsmtpt1797774646tqxu6si0y
+Message-ID: <tencent_6E869CEF38A9EBDA4240BFFDA7899B4A4906@qq.com>
+X-QQ-XMAILINFO: Mt+J/hTwIUE0VH07QnzLb+B6w8XUDB3rzanIkpJHmCC7d++ZC1UVlKcw6k/imS
+	 OyrG7SA8VnWOWjrwIOD07MU4EB4JM5DImcpz+Mhs/FE+JEb+p0oO2SkbfGlBwbaTDJwnete3UFB2
+	 FRe2oRDnIsjwlG8IDMeHLUBEB/NXM1wsX93fXPUm27oi254aqRmQ/fQZon47tI/n6syIEknIpzLJ
+	 B1iSMsMK0F1Vdk5OfWeWYovpotvFXUznUXR4mZ/Dtm4ol9GCVwR7mVGP7WB9aP72FOlAeYMG/DHD
+	 FKwFZPLXToGKF6HPgclM9BSTOb1I4uodWAA1sFXKP6kh6hpjy2oohfFu9IjhwvGXOzgXW58pu95k
+	 vzxbyAfPOJU5rjxPxtBgdTbtMry2Oi8kBbwUAP39+PmKcRuM6E/Ly+4sFj7tmMMkKcyeQL+vHa1n
+	 p0FVxFVS3Jy6wPLVIj3dD5RD0R6FVC6kQKizxvaRdpyyCeT33OmBAxTtBco/wDmqLBh7KAvzMNQs
+	 4V9zUNF8IIGJZWSN+ttLV7u5ePzUtHtEZpmiAesXW4fW1nUZWVNFT9a0iau+1rppKdfsTf+OyEcX
+	 MWFksTNmJFJ0W7uIWCi1tXr8A7gj3lTt++2HXSTU1AspfR9WxmoD9gYd/wjC4hRMqba3k4xffpqQ
+	 XlCSLiWH8m4igm4w7P6lAKqt7VXRNm6mA0v/K+eKYjnkwIKVslfdXNQMtP4EiDSFkQtipRE3GzVY
+	 rE6wccSwQ/OnqItNGWbaVcnB72XB6F3Ui9TG86mSKrhM6E0FacOeSYgYv2+Nm3IYLkgo/ACSWhfq
+	 41Tj4DT2eQSwLikL7mDr+oMrKiVC8RNdUIalNADSdTiYkhKLQIfLjdntoyuu8Heb3eZ6ib8ewTx1
+	 Uq+JoO2qE0aTuuYYBvMrbAZJ463Epds9GAOj+k12L88Aez0F588VQ6rqnHK6NwxSRFxv2A6uHeM9
+	 No3XR0bcdf4XQPm2VqtW3EfNo18I35j3PNhUWgFuKnxgizXG4vDUDLaAahMLCyZLkPqXa/8GlbOJ
+	 xK2NuF4IizoJjlC3qt/4r2+2Zpit+D0F8UiGtgFhE+n5w+LxZAZsVfKHF4rLdhOhaAH88u4Cqgke
+	 o2vLOtRGLcgIGY9kZeH902OHbRUbdJHRZZ3KwaY2BYEsX8BQeQsX7V6B5YwI5tPlX4SNCZ
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Syh-Xiong <1850029304@qq.com>
+To: ericvh@kernel.org,
+	lucho@ionkov.net,
+	asmadeus@codewreck.org
+Cc: linux_oss@crudebyte.com,
+	v9fs@lists.linux.dev,
+	Syh-Xiong <1850029304@qq.com>
+Subject: [PATCH v2] net/9p/usbg: fix TOCTOU race in usb9pfs_clear_tx()
+Date: Sun, 20 Dec 2026 21:50:44 +0800
+X-OQ-MSGID: <20261220135044.3354181-1-1850029304@qq.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: v9fs@lists.linux.dev
 List-Id: <v9fs.lists.linux.dev>
 List-Post: <mailto:v9fs@lists.linux.dev>
@@ -59,73 +80,81 @@ List-Unsubscribe: <mailto:v9fs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:v9fs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 13:22:39 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] net/9p/usbg: NULL dereference of in_req in usb9pfs_clear_tx()
-- [High] net/9p/usbg: chained assignment zeroes req in
-  usb9pfs_clear_tx()
---
+usb9pfs_clear_tx() drops usb9pfs->lock and then keeps dereferencing
+usb9pfs->in_req, re-checks usb9pfs->client, and calls p9_client_cb()
+with pointers snapshotted before the unlock.
 
-commit 68f9261e8c0cd4c4cc232bdc3ee8289a8f86f601
-Author: Syh-Xiong <1850029304@qq.com>
+A concurrent usb9pfs_disable() or p9_usbg_close() can free in_req or the
+p9_client in that window, leading to NULL dereference or use-after-free.
+The unlocked client re-check is also racy and skips the completion in
+the normal path.
 
-net/9p/usbg: fix TOCTOU race in usb9pfs_clear_tx()
+Keep the abort path under usb9pfs->lock using the captured client and
+request, read in_req->context before clearing it inside the in_req NULL
+check, and remove the unlocked in_req writes and client re-check.
 
-This commit moves the TX abort path in usb9pfs_clear_tx() under
-usb9pfs->lock using captured pointers and removes the unlocked in_req
-writes and client re-check.
+Fixes: a478958f4c11 ("net/9p/usbg: clear stale client pointer on close")
 
-> diff --git a/net/9p/trans_usbg.c b/net/9p/trans_usbg.c
-> index 45b0ea594211c..e7815481f1404 100644
-> --- a/net/9p/trans_usbg.c
-> +++ b/net/9p/trans_usbg.c
-> @@ -447,29 +447,22 @@ static void usb9pfs_clear_tx(struct f_usb9pfs *usb9=
-pfs)
->  {
->  	struct p9_client *client;
->  	struct p9_req_t *req;
-> +	struct usb_request *in_req;
->  	unsigned long flags;
-> =20
->  	spin_lock_irqsave(&usb9pfs->lock, flags);
->  	client =3D usb9pfs->client;
->  	usb9pfs->client =3D NULL;
-> -	req =3D usb9pfs->in_req ? usb9pfs->in_req->context : NULL;
-> -	if (usb9pfs->in_req)
-> -		usb9pfs->in_req->context =3D NULL;
-> +	in_req =3D usb9pfs->in_req;
-> +	req =3D in_req->context =3D NULL;
-> +	if (in_req)
-> +		in_req->context =3D NULL;
+Signed-off-by: Syh-Xiong <1850029304@qq.com>
+---
+Changes in v2:
+ - Fix the hunk typo that evaluated in_req->context before checking
+   in_req for NULL and always assigned NULL to req. Read req from
+   in_req->context before clearing it inside the if (in_req) block.
+---
+ net/9p/trans_usbg.c | 31 ++++++++++++++-----------------
+ 1 file changed, 14 insertions(+), 17 deletions(-)
 
-[Severity: High]
-Can this dereference a NULL in_req before the if (in_req) check?
+diff --git a/net/9p/trans_usbg.c b/net/9p/trans_usbg.c
+index 45b0ea594211..0248aa83f954 100644
+--- a/net/9p/trans_usbg.c
++++ b/net/9p/trans_usbg.c
+@@ -447,29 +447,26 @@ static void usb9pfs_clear_tx(struct f_usb9pfs *usb9pfs)
+ {
+ 	struct p9_client *client;
+ 	struct p9_req_t *req;
++	struct usb_request *in_req;
+ 	unsigned long flags;
+ 
+ 	spin_lock_irqsave(&usb9pfs->lock, flags);
+ 	client = usb9pfs->client;
+ 	usb9pfs->client = NULL;
+-	req = usb9pfs->in_req ? usb9pfs->in_req->context : NULL;
+-	if (usb9pfs->in_req)
+-		usb9pfs->in_req->context = NULL;
+-	spin_unlock_irqrestore(&usb9pfs->lock, flags);
+-
+-	if (!req || !client)
+-		return;
+-
+-	usb9pfs->in_req->context = NULL;
+-
+-	if (!usb9pfs->client)
+-		return;
+-
+-	if (!req->t_err)
+-		req->t_err = -ECONNRESET;
++	in_req = usb9pfs->in_req;
++	if (in_req) {
++		req = in_req->context;
++		in_req->context = NULL;
++	} else {
++		req = NULL;
++	}
+ 
+-	p9_client_cb(client, req, REQ_STATUS_ERROR);
+-	usb9pfs->in_req->context = NULL;
++	if (req && client) {
++		if (!req->t_err)
++			req->t_err = -ECONNRESET;
++		p9_client_cb(client, req, REQ_STATUS_ERROR);
++	}
++	spin_unlock_irqrestore(&usb9pfs->lock, flags);
+ }
+ 
+ static void p9_usbg_close(struct p9_client *client)
+-- 
+2.34.1
 
-usb9pfs->in_req can be NULL here, for example after usb9pfs_disable()
-calls disable_usb9pfs() to free and clear usb9pfs->in_req before
-p9_usbg_close() runs.  Evaluating in_req->context unconditionally will
-then cause a NULL pointer dereference.
-
-> +	if (req && client) {
-> +		if (!req->t_err)
-> +			req->t_err =3D -ECONNRESET;
-> +		p9_client_cb(client, req, REQ_STATUS_ERROR);
-> +	}
-
-[Severity: High]
-Does the chained assignment req =3D in_req->context =3D NULL always set req
-to NULL, making this abort block unreachable?
-
-Assignment is right-associative, so in_req->context is cleared first and
-req is always NULL.  An in-flight request never gets p9_client_cb(),
-leaving waiters hung on req->wq and leaking the p9_req_t reference from
-usb9pfs_transmit().
-
-Capturing req inside the if (in_req) check before clearing
-in_req->context would fix both issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_F6F7677C9AB=
-AE99780CAE98DFFBB722CD80A@qq.com?part=3D1
