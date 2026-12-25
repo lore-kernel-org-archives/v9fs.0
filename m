@@ -1,52 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798179208;
-	b=jN5FdjiAwdRULEqXm8NgVVZfzwG86doMA5EV57axuQMsdF10JgR1QP6OjAekt9o/n4oR
-	 szvSV5Ye1+8jeCWYyPH3wY82QPh2Yfiy9lGDR6opvbyScx4JMR/UgpNXNOCqWxZFg6U8I
-	 uUqiPQfdwz52f/z9EhvMRgE8fDFyfjjYP/k4Z8JgMME+IPpQcPwnDkjzOk32i7xYUmeo+
-	 ZxgQ8Z119budeJILhvye2zqYDfThMpZGnriE9IN+qzGlQfihoP1qsZdUO+l3eie7QJlFv
-	 3OeyeHZDbHKQBWdMdb1PsDgpV9RAfJbRNPUccE3IJQHPypXAYCdn1vOxr/RuNFwmO5w==
+	t=1798179522;
+	b=iU6pjMiG5oyFTk5jecdcYhX1Mue0h7g5tCry+KqEwPk6vN2fnti9Ckwc33i5U42rMvdv
+	 AGFHz8QLNHNsCNRNOEhiWlF71I2CZ8aNgqRNECL6Pl2GMwl58zpPgl907bxummJOpLYFW
+	 9oJR5av+xTfuz/Euf64TYHigzEJKE3FWbkSuqfeee9B5iZMyGxqVnLrbCh2Dcg974Hxad
+	 tRb+XUFMN23kXrdbcx1gyjOa1yuXHRB7YtNIwoIbjAXV95sCOP8FO8mnaQs7qXQQgGnHW
+	 Gzm1l4SNBT4U4Fk2+s2ccTSDwrlC05sx4m5FRKKmiR3rX5sl0NI3DDAnMcsQbNjrvQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798179208;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=clV5N01qFubAhb4GDXxpLr3A6SLmwKtBp1PHgEZyQuQ=;
-	b=Lhs7sX+XvCaTR/yFN+TgZJm1yvmoTpnQx0kYOcVCNeJJLQUC2SOc9vANB3+H4l5fGGEi
-	 5s86GYSoIpZBdmjv/F2D1FiydHO1UpbQ/G/qvemgEl2vUgUxaR7hQH0/R64V1z+EWI4j4
-	 PB/qk/U0Vy5lFaLahQ1A33SW0sXktakreR2TCveeWq0XKYMIsJU0JgvMYpJTJyaFoPRNJ
-	 41oIrvS2xak3tGEMhZ8kJjnGI7B7tbM4+9RROeJxjrrAOvpbsFw0LugqfvAehfCrmMVd4
-	 HVIys/dDfhriyY1g3o0QrPERejZujNhItItezxiehOCJmHl+Of19BVa4W4s6X68wk6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798179522;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=SkAsUzkTVShJGXHOkNxtM6+vDDGJ60ZzJDF+I5uh28o=;
+	b=tZ/oGJujmOqqG/Dildj1ncDMJ4e/fSR8PHxILVSs8mT3w3iy6O7pWw9MgpwekdJs0c1K
+	 x409TYK3bXkWZ3/tu6LqDnPR9YEmdTilKp6irFkKBf63sep/jsCux36xzL2fQyxJsOrpU
+	 m1tEtK6xJiHZTyb0ev9bgtgJg+hLTAuycCKlDtQ9QekNHCy8LLwMmOjMdZsDV1lNE58qF
+	 RgzTk/ls55wpojAbWW5rmtC9KkCaxsRqsQV//wGDzFM0CfoPU2AquLNjOSv+WFt9Gmjgv
+	 UWrDIHm0EQo0U61ZmBMWqU0kREcZZ52NkDgY0zfYM3TrbObk5Z64ET9lBDTwhBuBNwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kaihong.com;
-	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.50
-Received: from out28-50.mail.aliyun.com (out28-50.mail.aliyun.com [115.124.28.50])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8ZFMynV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43E0606A31F
-	for <v9fs@lists.linux.dev>; Fri, 25 Dec 2026 06:13:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A43E0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06714787|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0727325-0.00817634-0.919091;FP=12462847882783360210|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037032112;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kVpI56a_1798179196;
-Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kVpI56a_1798179196 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 25 Dec 2026 14:13:16 +0800
-From: Xiaolei Wang <wangxiaolei01@kaihong.com>
-To: ericvh@kernel.org,
-	lucho@ionkov.net,
-	asmadeus@codewreck.org,
-	linux_oss@crudebyte.com,
-	simon.horman@corigine.com,
-	wangxiaolei01@kaihong.com
-Cc: v9fs@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] 9p/trans_virtio: refuse hibernation in the virtio transport
-Date: Fri, 25 Dec 2026 06:12:36 +0000
-Message-Id: <20261225061236.225560-1-wangxiaolei01@kaihong.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 060B6606A321
+	for <v9fs@lists.linux.dev>; Fri, 25 Dec 2026 06:18:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8ZFMynV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8204A1F000D9;
+	Fri, 25 Dec 2026 06:18:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798179521;
+	bh=SkAsUzkTVShJGXHOkNxtM6+vDDGJ60ZzJDF+I5uh28o=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Y8ZFMynVwO0WMjXfEXqauH/p3ZWdtmx7N2D0mD7FCgDxNN5NOthYaq73jLxgcxINk
+	 hf3Dj70on6X5gl9rLa+AiFZhkzb58yF73iM8LIdj5rdZTxvYdSsBSnLXbz+I8ZsiVP
+	 UZ8d9V1d79bs0/oU/bT8ajcwhXJFiJM+uea8vrJItVE3CZze+fVFlyHIu0mI9m/ULm
+	 LcXQHzR+IU4nB99XyzsijpYOoCgxG74nmhbHdQCDJqFxNX/byOdwug6ImbGlyYnbo3
+	 2gSqm8z3WyXrXW8Vni+SENGXW8ZX2rA2SruD/MwI57GYTdfLRx3PvwcHVGtHkISj18
+	 9s75sEQ6UGZwQ==
+Message-ID: <sashiko-outbox-287945@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] fs/9p: Also drop APPEND for O_RDWR opens when writeback
+ cache is used
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Cc: v9fs@lists.linux.dev
+In-Reply-To: <OS3PR01MB1025110F9268C45CC05DCF0DAE725A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+References: <OS3PR01MB1025110F9268C45CC05DCF0DAE725A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: v9fs@lists.linux.dev
 List-Id: <v9fs.lists.linux.dev>
 List-Post: <mailto:v9fs@lists.linux.dev>
@@ -56,87 +60,107 @@ List-Unsubscribe: <mailto:v9fs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:v9fs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 25 Dec 2026 06:18:41 +0000
 
-Mounting a 9p filesystem over virtio and then suspending the system leaves
-every access to the mount point stuck in uninterruptible sleep.  This
-happens with s2idle, S3 and S4 alike on a default QEMU configuration.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] fs/9p: stripping O_APPEND for O_RDWR breaks unbuffered append
+  semantics
+- [Medium] fs/9p: v9fs_file_open() retries failed O_RDWR opens and sets
+  P9L_DIRECT
+- [Low] fs/9p: Fixes trailer cites wrong commit 4eb3117888a9 instead of
+  1543b4c5071c
+--
 
-For s2idle and S3 the hang comes from the device being reset on resume.
-QEMU can advertise No_Soft_Reset in the PCI PM capability, and with
-x-pcie-pm-no-soft-reset=on the virtio PCI layer skips the reset, so the
-s2idle and S3 paths never call into the driver at all: the filesystem
-keeps working across the suspend without any help from 9p.
+commit c9c2aa44f3306f6ee608fcce246829dc86b4024f
+Author: Jiaming Fan <fan.jiaming@hotmail.com>
 
-S4 cannot be covered that way.  It is a real power off, the QEMU process
-is destroyed and the V9fsState on the host side - fid table, open file
-state, session - goes with it, so the guest inevitably comes back with a
-session that no longer exists on the other end.
+> fs/9p: Also drop APPEND for O_RDWR opens when writeback cache is used
+>
+> Commit a63dd8fd1379 ("fs/9p: Don't open remote file with APPEND mode when
+> writeback cache is used") only handles O_WRONLY. If a file is opened with
+> O_RDWR | O_APPEND, for example by fopen("a+"), APPEND is still passed to
+> the server.
+>
+> This corrupts files with QEMU as the server. QEMU opens the file with
+> O_APPEND, and pwrite() on such a file ignores the offset on Linux, so
+> writeback of a cached page goes to the end of the file instead of where
+> the page belongs. With cache=3Dmmap, on a new file:
+>
+>   write "one\n", fsync, write "two\n", fsync
+>
+>   expected: one\ntwo\n
+>   got:      one\none\ntwo\n
+>
+> Drop APPEND for O_RDWR too. If the server refuses that open,
+> v9fs_file_open() retries with the original flags, same as for O_WRONLY.
+>
+> Fixes: 4eb3117888a9 ("fs/9p: Rework cache modes and add new options to Do=
+cumentation")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
 
-Since No_Soft_Reset already makes s2idle and S3 work with no driver
-involvement, there is no reason to build a second recovery mechanism for
-the remaining S4 case alone.
+[Severity: Low]
+Does 4eb3117888a9 ("fs/9p: Rework cache modes and add new options to
+Documentation") actually introduce this bug?  That commit only converted
+v9ses->cache from an ordered enum to a bitmask.
 
-The driver can be present without any 9p filesystem mounted: the virtio
-device is probed at boot and the transport channel exists, but no session
-has been established on it yet.  Such a channel must not block suspend,
-so the rejection only applies when chan->inuse is set, that is after
-p9_virtio_create() has bound a client to the channel.
+The bug was introduced earlier by 1543b4c5071c ("fs/9p: remove writeback
+fid and fix per-file modes"), which removed the dedicated O_RDWR writeback
+fid and rewrote open flags only for P9_OWRITE.  Should the Fixes tag cite
+that commit instead?
 
-Without a ->freeze callback virtio_device_freeze() succeeds, the system
-goes to sleep and the damage only shows up after resume.  Refuse the
-transition explicitly instead.
+> diff --git a/fs/9p/vfs_file.c b/fs/9p/vfs_file.c
+> index a983ef8667137..bf660ee574e8a 100644
+> --- a/fs/9p/vfs_file.c
+> +++ b/fs/9p/vfs_file.c
+> @@ -61,10 +61,11 @@ int v9fs_file_open(struct inode *inode, struct file *=
+file)
+>  		if (IS_ERR(fid))
+>  			return PTR_ERR(fid);
+> =20
+> -		if ((v9ses->cache & CACHE_WRITEBACK) && (omode & P9_OWRITE)) {
+> +		if ((v9ses->cache & CACHE_WRITEBACK) &&
+> +		    (omode & (P9_OWRITE | P9_ORDWR))) {
+>  			int writeback_omode =3D (omode & ~(P9_OWRITE | o_append)) | P9_ORDWR;
 
-Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
----
- net/9p/trans_virtio.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+[Severity: High]
+Can stripping o_append here (and in v9fs_vfs_atomic_open() and
+v9fs_vfs_atomic_open_dotl()) break append semantics on unbuffered
+O_RDWR | O_APPEND fids?
 
-diff --git a/net/9p/trans_virtio.c b/net/9p/trans_virtio.c
-index 9fa63e3ebf673..7ba421c89bec8 100644
---- a/net/9p/trans_virtio.c
-+++ b/net/9p/trans_virtio.c
-@@ -773,8 +773,29 @@ static void p9_virtio_remove(struct virtio_device *vdev)
- 	kfree(chan->tag);
- 	kfree(chan->vc_wq);
- 	kfree(chan);
-+}
-+
-+#ifdef CONFIG_PM_SLEEP
-+static int p9_virtio_freeze(struct virtio_device *vdev)
-+{
-+	struct virtio_chan *chan = vdev->priv;
-+	int ret = 0;
-+
-+	mutex_lock(&virtio_9p_lock);
-+	if (chan->inuse) {
-+		pr_warn("9pnet-virtio: suspend/resume not yet supported\n");
-+		ret = -EOPNOTSUPP;
-+	}
-+	mutex_unlock(&virtio_9p_lock);
-+
-+	return ret;
-+}
- 
-+static int p9_virtio_restore(struct virtio_device *vdev)
-+{
-+	return 0;
- }
-+#endif
- 
- static struct virtio_device_id id_table[] = {
- 	{ VIRTIO_ID_9P, VIRTIO_DEV_ANY_ID },
-@@ -793,6 +814,10 @@ static struct virtio_driver p9_virtio_drv = {
- 	.id_table	= id_table,
- 	.probe		= p9_virtio_probe,
- 	.remove		= p9_virtio_remove,
-+#ifdef CONFIG_PM_SLEEP
-+	.freeze		= p9_virtio_freeze,
-+	.restore	= p9_virtio_restore,
-+#endif
- };
- 
- static struct p9_trans_module p9_virtio_trans = {
--- 
-2.34.1
+When a file is opened with O_RDWR | O_APPEND | O_DIRECT (or O_DSYNC) under
+CACHE_WRITEBACK, v9fs_fid_add_modes() still marks the fid P9L_DIRECT or
+P9L_NOWRITECACHE.  v9fs_file_write_iter() then bypasses the page cache and
+calls netfs_unbuffered_write_iter().
 
+netfs_unbuffered_write_iter() only takes a shared inode->i_rwsem via
+netfs_start_io_direct() and sets the write offset from the local cached
+i_size in generic_write_checks().  Without server-side append, concurrent
+writers race at the same offset and silently overwrite each other's data.
+
+> =20
+> -			p9_debug(P9_DEBUG_CACHE, "write-only file with writeback enabled, try=
+ opening O_RDWR\n");
+> +			p9_debug(P9_DEBUG_CACHE, "writeback enabled, try opening O_RDWR witho=
+ut append\n");
+> =20
+>  			err =3D p9_client_open(fid, writeback_omode);
+>  			if (err < 0) {
+
+[Severity: Medium]
+Does broadening this check to P9_OWRITE | P9_ORDWR cause a redundant
+p9_client_open() retry on plain O_RDWR opens without O_APPEND?
+
+When O_APPEND is not set, writeback_omode equals omode.  If the first
+p9_client_open() fails (for example with -EACCES), the error path issues a
+second identical open request, doubling open-failure traffic.
+
+If a transient error clears before that retry succeeds, the fallback also
+sets fid->mode |=3D P9L_DIRECT and silently disables caching on a file that
+opened with the original O_RDWR mode.  Only taking this path when
+writeback_omode !=3D omode would avoid both regressions.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/OS3PR01MB1025110F92=
+68C45CC05DCF0DAE725A@OS3PR01MB10251.jpnprd01.prod.outlook.com?part=3D1
