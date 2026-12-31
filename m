@@ -1,55 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798662860;
-	b=oiLkIE+PxXAjCnQ8XxRpoWsy//x2kQGGTBmDRKeY4i+tTWEZuPc5jNg1yzK4KvNmxJcc
-	 gBjo4uiiCZllh0WI6MuFuYwa42v84chzA5BpJ9tOXvqjz/D34Ej0m854yM5BXwPagTCun
-	 kd7ylDwhGKuh901O0MJeqU3fZoO/7iT5CJASkrjCld31zuGL5VAzrgSdjdvt7SQPSRc39
-	 7xWFRnXBgk0Zbs4uP1TH1bzggQw7c4A1hNLLV+UBap7CCsKpX+F5JVtlkffRlHV+qV6HX
-	 QQrpqimHNDCgm5URV6ONXPI5SN9GD55OV+4lx0PJXhwJc6YjPtwpf0/iZ+89RFKw+tQ==
+	t=1798728000;
+	b=IAxGk0aGep+4l9EMCsbZeVygx5ksOzSEdfeNRbJvsBhVmjKfgo+OK9iCHT1d480WRGtL
+	 JlnitVBhrwhhiNRxltWoZGOUJcCMi21mBF8YkUSeAvqMzcgHpp8oK9TIb16fnFwrL1zeY
+	 FhauN85INoP1FxklYO9THLMJ2+qp+eER2t6Fnk9wdtnbRyY8Ui9xBdMoDVE/Cn+5GZLDP
+	 isCOQs7MLjXLOqANXBzhQv3oZqPHZU6eXZaiMw3aQJkcI46GU0W40IrX9V8f+nwJW3eQm
+	 v+l3rJ+aRABBPFSeOKhMpBJopROK2LvDyjKaA38HaRstBhqu3MY3dJLZFhvj6/E6j3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798662860;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=RtvS9giGgntnf4rfehlJQEAIxRSqcUy27rdag2NvzhI=;
-	b=e4QRz2uoslx6sp18wiRaYUPZgMQasBX+m23F+a8X61MsAmklHTn5zKCkjdTCxWGKXTtq
-	 FVksHwrXy2+qs6vxzvwOuIj3yiyloCscjerTUopQ9NeUs+0YpwevYlbViuv/tR3LI5/0k
-	 iFV3KvpOBDjmNjy8S/apVCROovzLYD5Tjy/CAjuHKfRPYyh7+7XPkms3ZUxOKPZe4yJMM
-	 K7FdhFfaxnGhuVRys8Tkqi/7bs1dr9gMeAFpTfjFQnsowXnMbXCGkiUb1yyP0CCO8AKVe
-	 NOzBxxy3g+/fq0OnxIIYFz/GBDxuf7uUHzEJ/++uMLXOWKkYQEE92YP4oxFsGqZgtbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728000;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=MH48+iMCEAvf2sfOrBmuVtaTQzOTGSHcllPWDzDdrug=;
+	b=Y5vS3OcyL5xQygGjYb+Q8w8yL1z5mgmJuR6z2VDbRXkSAKGYt3uhtncx6OVdDiJl09tW
+	 uMh5hC3rk5Oof7vZDpme1cKcLJFFj9pzmXkeiyqRRz5cKP2dyxXtX3yXXsy30lFaTy6Oi
+	 XwK3pkRr36smFBhsQgOsem3/5qT7r95HrGfJ4UucUd3q//8APFmACyV3xoUbwlnuBxtYb
+	 SMM7EWXtIHG4opI2diAndF/6DeqtjkO12lUdRlOEcaFEXHbc+jo5Ihfr3yv9Gx/YD3tUO
+	 30jFO8x2xdBM9fmsj/tkdI8GpuY7EEOAbcxAszHimU8a5h0u8tYn0vZ59nGf5NiS8hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fx0xTwUS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chenxiaosong.com;
+	spf=pass smtp.mailfrom=chenxiaosong.com;
+	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=otIEhUsA;
+	arc=none smtp.remote-ip=95.215.58.72
+Received: from out-72.mta1.migadu.com (out-72.mta1.migadu.com [95.215.58.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98ECC606A31F
-	for <v9fs@lists.linux.dev>; Wed, 30 Dec 2026 20:34:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66226606A31F
+	for <v9fs@lists.linux.dev>; Thu, 31 Dec 2026 14:39:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66226606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fx0xTwUS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15A7C1F000DA;
-	Wed, 30 Dec 2026 20:34:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798662860;
-	bh=RtvS9giGgntnf4rfehlJQEAIxRSqcUy27rdag2NvzhI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fx0xTwUSMIQvjePNohea0va16H34TyTNvjzFouWx2l3Ej7z2wWWQfVOx9OMhxLq6k
-	 6wE1xvTkBxfC/6yhsbj8z8vA7qi8MzfBMhV/eoUw1B74HqaA9scAQ8uRhE+dc5CG1P
-	 j9Yc1A5dRv1Es2aGt3828xsT6fwyFj8sAsgPzkjUMjU0kB02kA6VFEz1g4WVLnqVIt
-	 xZKT5NlUzH3gpe77eYpshN4bbn5esvCIfwPWNc7bl/MKu2xZo5PJ6aERX+5On5tzbz
-	 lxcZHCY4v2GsEpAJS2zFpKbEy53R5mhW1mi2Y2poB7HpgRaKDmRVGUzPThMNfriEdQ
-	 EZho3vItXja6A==
-Message-ID: <sashiko-outbox-293296@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] 9p/xen: grant each ring page by its own frame
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kavitha Daula" <kavi@edera.dev>
-Cc: v9fs@lists.linux.dev
-In-Reply-To: <20261230202354.48797-1-kavi@edera.dev>
-References: <20261230202354.48797-1-kavi@edera.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=otIEhUsA
+X-Envelope-To: v9fs@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=x5MCiPnUaaOC20xFbYQ5vZFCvaACmLQpbfmrCwOveWk=;
+ c=simple/simple; d=chenxiaosong.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798727995; v=1; x=1799332795;
+ b=otIEhUsA9NJO2xeE9zbS+jZ1tJBCjtRLSEPSoHB5EfMzN2JE9LBhBGup6HN3JF0xlyVkcyAH
+ TVduivDxsgIxqCONNJhHeHa5Z+ha5EcUYrsgSv/Rclt+QiaYB95BLqFOVMkCDR8C6l7r/+ljdpK
+ LGay7IIRgOLVlELGqSXxZzEZY8LncIouvvCMlof1AwGwTBTyV/cfb3x9v5QNT+oirJF81228MIL
+ uOsAY4UUOyIQ6b9nGZRySusp/bRHu6IkeHAwZFxVuLZA2SjZIPv1HgJ4nBb+ps+A3s9p91gC6xH
+ avyGcbxPSLIl7EY2Tyv5NRAk4fgwYkZ8hjpsXeKjqnHcA==
+X-Envelope-To: v9fs@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 7f25d322d2d8b8f3;
+	Thu, 31 Dec 2026 14:39:54 +0000
+X-Mizu-Trace-ID: 7f25d322d2d8b8f3
+X-Migadu-Flow: FLOW_OUT
+From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+To: ericvh@kernel.org,
+	lucho@ionkov.net,
+	asmadeus@codewreck.org,
+	linux_oss@crudebyte.com
+Cc: v9fs@lists.linux.dev,
+	chenxiaosong@chenxiaosong.com,
+	ChenXiaoSong <chenxiaosong@kylinos.cn>
+Subject: [PATCH] net/9p: batch bvec pages in zero-copy reads and writes
+Date: Thu, 31 Dec 2026 14:39:42 +0000
+Message-ID: <20261231143942.1734706-1-chenxiaosong@chenxiaosong.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: v9fs@lists.linux.dev
 List-Id: <v9fs.lists.linux.dev>
 List-Post: <mailto:v9fs@lists.linux.dev>
@@ -59,31 +69,74 @@ List-Unsubscribe: <mailto:v9fs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:v9fs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 20:34:19 +0000
+Content-Transfer-Encoding: 8bit
 
-> xen_9pfs_front_alloc_dataring() looks up the frame of the first data page
-> and grants the frames that follow it for the other pages. The pages come
-> from alloc_pages_exact(), so they are contiguous in the guest's physical
-> address space, but in a PV guest the machine frames behind them can be
-> anywhere. The backend then maps the wrong frames, or fails to map them.
->=20
-> A PV guest can get into this state by ballooning down and up again. With
-> xen-9pfsd as the backend, mounting a share then hangs, and the daemon
-> logs:
->=20
->   xen-9pfsd: 1.0 specified illegal request length 0
->=20
-> Look up the frame of each page instead. This doesn't change anything for
-> guests other than PV, where the frames are always contiguous.
->=20
-> This patch and its changelog were prepared and tested with Claude Code.
->=20
-> Fixes: 71ebd71921e4 ("xen/9pfs: connect to the backend")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Kavitha Daula <kavi@edera.dev>
+From: ChenXiaoSong <chenxiaosong@kylinos.cn>
 
-Sashiko has reviewed this patch and found no issues.
+Netfs builds one bvec per user page for unbuffered I/O.
+iov_iter_get_pages_alloc2() stops at the first bvec, forcing one
+synchronous RPC per page.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230202354.4879=
-7-1-kavi@edera.dev?part=3D1
+Use iov_iter_extract_pages() to batch multiple pages in one RPC.
+Netfs keeps the pages pinned, so no extra page references are needed.
+
+Memory Savings:
+
+  Request                         Before (B)  After (B)  Reduction
+  Headers per 128 KiB read/write  262,144     8,192      96.88%
+
+  Each RPC allocates two 4 KiB header buffers.  The 9p request
+  trace showed 32 RPCs before and one after in each direction.
+
+Key Test Steps:
+
+  # QEMU local export tagged 9p, guest CPU 1, aligned buffers
+  opts=trans=virtio,version=9p2000.L,cache=none,msize=131096
+  mount -t 9p 9p /mnt -o "$opts"
+  mkdir -p /mnt/io-bench
+  # Prepopulate 64 MiB. Write, then read, then compare the data.
+  # Use 16 MiB for 4 KiB blocks and 64 MiB for larger blocks.
+  C program: int fd = open("/mnt/io-bench/data", O_CREAT | O_RDWR, 0600);
+             pwrite(fd, src + off, bs, off);
+             pread(fd, dst + off, bs, off);
+             close(fd);
+  umount /mnt
+
+Test Results (QEMU, 4 vCPUs):
+
+  Operation  Block    Before (MiB/s)  After (MiB/s)  Gain
+  Write      4 KiB    74.78           78.26          4.65%
+  Read       4 KiB    77.65           79.33          2.16%
+  Write      128 KiB  81.10           1,499.69       1749.17%
+  Read       128 KiB  81.87           1,584.09       1834.84%
+  Write      1 MiB    83.72           1,525.13       1721.80%
+  Read       1 MiB    82.10           1,606.67       1856.87%
+---
+ net/9p/trans_virtio.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/net/9p/trans_virtio.c b/net/9p/trans_virtio.c
+index 9fa63e3ebf67..816afa9ed324 100644
+--- a/net/9p/trans_virtio.c
++++ b/net/9p/trans_virtio.c
+@@ -318,6 +318,17 @@ static int p9_get_mapped_pages(struct virtio_chan *chan,
+ 	if (!iov_iter_count(data))
+ 		return 0;
+ 
++	/*
++	 * Netfs builds a bvec per user page and keeps the pages pinned
++	 * until I/O completes.  Extract a whole run of pages for the RPC
++	 * instead of stopping at the first bvec.
++	 */
++	if (iov_iter_is_bvec(data)) {
++		*need_drop = 0;
++		return iov_iter_extract_pages(data, pages, count,
++					      VIRTQUEUE_NUM - 2, 0, offs);
++	}
++
+ 	if (!iov_iter_is_kvec(data)) {
+ 		int n;
+ 		/*
+-- 
+2.56.1
+
